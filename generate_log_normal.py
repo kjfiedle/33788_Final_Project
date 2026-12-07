@@ -22,9 +22,6 @@ cosmo_sample_n = 100
 
 # size of box
 L = 1000.0
-# 3D slice in z direction for 3D power spectra to 2D power spectra conversion
-L_z = 200.0 / h
-
 
 # realizations with different seeds of same cosmology
 num_realizations = 10
@@ -44,7 +41,7 @@ def eval_pk(k, cosmo):
     k_arr = np.atleast_1d(k)
     pk = np.zeros_like(k_arr, dtype=np.float64)
     nonzero = k_arr > 0
-    pk[nonzero] = ccl.linear_matter_power(cosmo, k_arr[nonzero], a) / L_z
+    pk[nonzero] = ccl.linear_matter_power(cosmo, k_arr[nonzero], a) / L
     return pk if np.ndim(k) > 0 else pk[0]
 
 pbar = tqdm(total=cosmo_sample_n**2, desc='cosmologies')
@@ -75,7 +72,7 @@ for i, om in enumerate(omega_m):
                 dim=2,
                 pk=pk_callable,
                 boxlength=L,
-                ensure_physical=True,
+                ensure_physical=False,
                 seed=seed
             )
             delta_g = pb_box.delta_x()
