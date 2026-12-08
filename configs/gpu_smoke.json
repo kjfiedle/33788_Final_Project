@@ -1,0 +1,18 @@
+{
+  "run_name": "gpu_smoke",
+  "data_path": "/pscratch/sd/w/wxs0703/phy33788/data/lognormal_dataset.npz",
+  "out_root": "/pscratch/sd/w/wxs0703/phy33788/runs",
+  "seed": 42,
+  "split": [0.8, 0.1, 0.1],
+  "model": {"hidden": 8, "out_dim": 16, "activation": "relu", "expander_units": [64, 64]},
+  "loss": {"lam": 5.0, "mu": 5.0, "nu": 1.0},
+  "train": {
+    "epochs": 3,
+    "batch_size": 200,
+    "lr": 2e-4,
+    "weight_decay": 0.01,
+    "scheduler": "cosine",
+    "plateau_factor": 0.3,
+    "plateau_patience": 10
+  }
+}

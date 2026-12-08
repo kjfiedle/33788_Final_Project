@@ -1,0 +1,202 @@
+job 62830917 on nid001325, config configs/vicreg_lognormal.json
+data loaded in 00:00:28.0: train (8000, 10, 100, 100), valid (1000, 10, 100, 100), norm (-0.019637172359653943, 0.19822710835370905)
+epoch 1/200 [00:00:04.3] lr 2.00e-04 | train 6.9811 (inv 0.4010 var 5.9341 cov 0.6459) | valid 6.7188 eff_dim 5.4 *
+epoch 2/200 [00:00:02.0] lr 2.00e-04 | train 6.3705 (inv 0.2700 var 5.2010 cov 0.8995) | valid 6.2786 eff_dim 7.0 *
+epoch 3/200 [00:00:02.0] lr 2.00e-04 | train 6.0090 (inv 0.2770 var 4.7485 cov 0.9835) | valid 6.0449 eff_dim 8.4 *
+epoch 4/200 [00:00:02.0] lr 2.00e-04 | train 5.7257 (inv 0.3059 var 4.3577 cov 1.0621) | valid 5.6514 eff_dim 10.5 *
+epoch 5/200 [00:00:02.0] lr 2.00e-04 | train 5.5278 (inv 0.3333 var 4.0216 cov 1.1729) | valid 5.6477 eff_dim 10.5 *
+epoch 6/200 [00:00:02.0] lr 2.00e-04 | train 5.3870 (inv 0.3557 var 3.8105 cov 1.2209) | valid 5.4111 eff_dim 12.0 *
+epoch 7/200 [00:00:02.0] lr 2.00e-04 | train 5.2630 (inv 0.3820 var 3.6190 cov 1.2620) | valid 5.2559 eff_dim 13.1 *
+epoch 8/200 [00:00:02.0] lr 1.99e-04 | train 5.1497 (inv 0.3944 var 3.4271 cov 1.3282) | valid 5.3014 eff_dim 13.0
+epoch 9/200 [00:00:02.0] lr 1.99e-04 | train 5.0774 (inv 0.4138 var 3.2817 cov 1.3819) | valid 5.1168 eff_dim 14.1 *
+epoch 10/200 [00:00:02.0] lr 1.99e-04 | train 5.0106 (inv 0.4187 var 3.1804 cov 1.4114) | valid 5.1018 eff_dim 14.4 *
+epoch 11/200 [00:00:02.0] lr 1.99e-04 | train 4.9753 (inv 0.4192 var 3.1327 cov 1.4234) | valid 5.0425 eff_dim 14.6 *
+epoch 12/200 [00:00:02.0] lr 1.99e-04 | train 4.9279 (inv 0.4317 var 3.0664 cov 1.4298) | valid 5.1061 eff_dim 14.2
+epoch 13/200 [00:00:02.0] lr 1.98e-04 | train 4.8888 (inv 0.4467 var 3.0155 cov 1.4266) | valid 5.0558 eff_dim 14.8
+epoch 14/200 [00:00:02.0] lr 1.98e-04 | train 4.8386 (inv 0.4545 var 2.9418 cov 1.4422) | valid 5.0115 eff_dim 15.2 *
+epoch 15/200 [00:00:02.0] lr 1.98e-04 | train 4.8083 (inv 0.4610 var 2.8893 cov 1.4580) | valid 5.0010 eff_dim 15.3 *
+epoch 16/200 [00:00:02.0] lr 1.97e-04 | train 4.7702 (inv 0.4640 var 2.8393 cov 1.4668) | valid 4.8359 eff_dim 16.2 *
+epoch 17/200 [00:00:02.0] lr 1.97e-04 | train 4.7455 (inv 0.4695 var 2.8056 cov 1.4704) | valid 5.1374 eff_dim 14.8
+epoch 18/200 [00:00:02.0] lr 1.96e-04 | train 4.7114 (inv 0.4838 var 2.7539 cov 1.4737) | valid 4.9707 eff_dim 15.6
+epoch 19/200 [00:00:02.0] lr 1.96e-04 | train 4.6680 (inv 0.4791 var 2.7007 cov 1.4882) | valid 4.7899 eff_dim 16.8 *
+epoch 20/200 [00:00:02.0] lr 1.96e-04 | train 4.6183 (inv 0.4843 var 2.6405 cov 1.4936) | valid 4.7697 eff_dim 16.9 *
+epoch 21/200 [00:00:02.0] lr 1.95e-04 | train 4.6187 (inv 0.5169 var 2.5967 cov 1.5051) | valid 4.8025 eff_dim 16.8
+epoch 22/200 [00:00:02.0] lr 1.95e-04 | train 4.5608 (inv 0.5126 var 2.5326 cov 1.5156) | valid 4.8013 eff_dim 16.9
+epoch 23/200 [00:00:02.0] lr 1.94e-04 | train 4.5611 (inv 0.5317 var 2.5066 cov 1.5228) | valid 4.7376 eff_dim 17.5 *
+epoch 24/200 [00:00:02.0] lr 1.94e-04 | train 4.5191 (inv 0.5282 var 2.4497 cov 1.5412) | valid 4.6325 eff_dim 17.9 *
+epoch 25/200 [00:00:02.0] lr 1.93e-04 | train 4.5062 (inv 0.5366 var 2.4125 cov 1.5571) | valid 4.7494 eff_dim 17.4
+epoch 26/200 [00:00:02.0] lr 1.92e-04 | train 4.4795 (inv 0.5442 var 2.3810 cov 1.5543) | valid 4.7948 eff_dim 17.3
+epoch 27/200 [00:00:02.0] lr 1.92e-04 | train 4.4705 (inv 0.5462 var 2.3486 cov 1.5757) | valid 4.7928 eff_dim 17.1
+epoch 28/200 [00:00:02.0] lr 1.91e-04 | train 4.4538 (inv 0.5604 var 2.3301 cov 1.5633) | valid 5.7164 eff_dim 14.9
+epoch 29/200 [00:00:02.0] lr 1.90e-04 | train 4.4300 (inv 0.5573 var 2.3036 cov 1.5692) | valid 4.5335 eff_dim 18.8 *
+epoch 30/200 [00:00:02.0] lr 1.90e-04 | train 4.4082 (inv 0.5710 var 2.2731 cov 1.5642) | valid 4.7633 eff_dim 17.7
+epoch 31/200 [00:00:02.0] lr 1.89e-04 | train 4.3943 (inv 0.5708 var 2.2516 cov 1.5720) | valid 4.5172 eff_dim 19.0 *
+epoch 32/200 [00:00:02.0] lr 1.88e-04 | train 4.3647 (inv 0.5830 var 2.2056 cov 1.5761) | valid 4.7848 eff_dim 17.9
+epoch 33/200 [00:00:02.0] lr 1.88e-04 | train 4.3555 (inv 0.5996 var 2.1857 cov 1.5701) | valid 4.4767 eff_dim 19.3 *
+epoch 34/200 [00:00:02.0] lr 1.87e-04 | train 4.3256 (inv 0.6015 var 2.1359 cov 1.5883) | valid 5.2613 eff_dim 16.5
+epoch 35/200 [00:00:02.0] lr 1.86e-04 | train 4.2985 (inv 0.6018 var 2.1119 cov 1.5849) | valid 4.8990 eff_dim 17.7
+epoch 36/200 [00:00:02.0] lr 1.85e-04 | train 4.2853 (inv 0.6095 var 2.0812 cov 1.5946) | valid 4.7672 eff_dim 18.1
+epoch 37/200 [00:00:02.0] lr 1.84e-04 | train 4.2735 (inv 0.6304 var 2.0520 cov 1.5912) | valid 4.5824 eff_dim 19.3
+epoch 38/200 [00:00:02.0] lr 1.84e-04 | train 4.2654 (inv 0.6355 var 2.0233 cov 1.6066) | valid 4.4517 eff_dim 19.9 *
+epoch 39/200 [00:00:02.0] lr 1.83e-04 | train 4.2526 (inv 0.6385 var 2.0101 cov 1.6040) | valid 4.5147 eff_dim 19.3
+epoch 40/200 [00:00:02.0] lr 1.82e-04 | train 4.2230 (inv 0.6442 var 1.9779 cov 1.6008) | valid 4.4262 eff_dim 20.2 *
+epoch 41/200 [00:00:02.0] lr 1.81e-04 | train 4.2087 (inv 0.6501 var 1.9331 cov 1.6255) | valid 4.4175 eff_dim 20.4 *
+epoch 42/200 [00:00:02.0] lr 1.80e-04 | train 4.1944 (inv 0.6498 var 1.9236 cov 1.6211) | valid 4.4127 eff_dim 20.2 *
+epoch 43/200 [00:00:02.0] lr 1.79e-04 | train 4.1663 (inv 0.6466 var 1.8939 cov 1.6258) | valid 4.5749 eff_dim 19.5
+epoch 44/200 [00:00:02.0] lr 1.78e-04 | train 4.1745 (inv 0.6774 var 1.8842 cov 1.6129) | valid 4.6671 eff_dim 19.3
+epoch 45/200 [00:00:02.0] lr 1.77e-04 | train 4.1448 (inv 0.6787 var 1.8451 cov 1.6209) | valid 4.4444 eff_dim 20.2
+epoch 46/200 [00:00:02.0] lr 1.76e-04 | train 4.1449 (inv 0.6723 var 1.8363 cov 1.6364) | valid 4.3475 eff_dim 20.7 *
+epoch 47/200 [00:00:02.0] lr 1.75e-04 | train 4.1154 (inv 0.6898 var 1.8082 cov 1.6174) | valid 4.3710 eff_dim 20.7
+epoch 48/200 [00:00:02.0] lr 1.74e-04 | train 4.1205 (inv 0.7031 var 1.7940 cov 1.6234) | valid 4.3035 eff_dim 21.4 *
+epoch 49/200 [00:00:02.0] lr 1.73e-04 | train 4.0850 (inv 0.7018 var 1.7518 cov 1.6314) | valid 4.2929 eff_dim 21.2 *
+epoch 50/200 [00:00:02.0] lr 1.72e-04 | train 4.0790 (inv 0.7185 var 1.7300 cov 1.6305) | valid 4.4359 eff_dim 20.7
+epoch 51/200 [00:00:02.0] lr 1.71e-04 | train 4.0381 (inv 0.7011 var 1.6916 cov 1.6454) | valid 4.5323 eff_dim 20.4
+epoch 52/200 [00:00:02.0] lr 1.70e-04 | train 4.0506 (inv 0.7261 var 1.6785 cov 1.6460) | valid 4.2982 eff_dim 21.5
+epoch 53/200 [00:00:02.0] lr 1.68e-04 | train 4.0157 (inv 0.7117 var 1.6431 cov 1.6609) | valid 4.2374 eff_dim 21.9 *
+epoch 54/200 [00:00:02.0] lr 1.67e-04 | train 4.0278 (inv 0.7340 var 1.6265 cov 1.6674) | valid 4.5791 eff_dim 20.4
+epoch 55/200 [00:00:02.0] lr 1.66e-04 | train 4.0303 (inv 0.7523 var 1.6152 cov 1.6628) | valid 4.3101 eff_dim 21.6
+epoch 56/200 [00:00:02.0] lr 1.65e-04 | train 4.0225 (inv 0.7485 var 1.6011 cov 1.6730) | valid 4.8483 eff_dim 19.9
+epoch 57/200 [00:00:02.0] lr 1.64e-04 | train 3.9883 (inv 0.7377 var 1.5753 cov 1.6753) | valid 4.3251 eff_dim 21.6
+epoch 58/200 [00:00:02.0] lr 1.63e-04 | train 4.0003 (inv 0.7489 var 1.5628 cov 1.6886) | valid 4.1763 eff_dim 22.3 *
+epoch 59/200 [00:00:02.0] lr 1.61e-04 | train 4.0111 (inv 0.7658 var 1.5538 cov 1.6914) | valid 4.2832 eff_dim 21.7
+epoch 60/200 [00:00:02.0] lr 1.60e-04 | train 3.9899 (inv 0.7542 var 1.5616 cov 1.6741) | valid 4.2405 eff_dim 22.2
+epoch 61/200 [00:00:02.0] lr 1.59e-04 | train 3.9877 (inv 0.7618 var 1.5361 cov 1.6897) | valid 4.3036 eff_dim 21.8
+epoch 62/200 [00:00:02.0] lr 1.58e-04 | train 3.9680 (inv 0.7529 var 1.5335 cov 1.6816) | valid 4.2835 eff_dim 21.6
+epoch 63/200 [00:00:02.0] lr 1.56e-04 | train 3.9611 (inv 0.7608 var 1.5141 cov 1.6862) | valid 5.3954 eff_dim 18.5
+epoch 64/200 [00:00:02.0] lr 1.55e-04 | train 3.9677 (inv 0.7775 var 1.5086 cov 1.6816) | valid 4.3756 eff_dim 21.6
+epoch 65/200 [00:00:02.0] lr 1.54e-04 | train 3.9494 (inv 0.7649 var 1.5035 cov 1.6809) | valid 5.1623 eff_dim 19.4
+epoch 66/200 [00:00:02.0] lr 1.52e-04 | train 3.9299 (inv 0.7605 var 1.4775 cov 1.6919) | valid 4.1708 eff_dim 22.5 *
+epoch 67/200 [00:00:02.0] lr 1.51e-04 | train 3.9542 (inv 0.7835 var 1.4815 cov 1.6892) | valid 4.1184 eff_dim 22.9 *
+epoch 68/200 [00:00:02.0] lr 1.50e-04 | train 3.9463 (inv 0.7899 var 1.4660 cov 1.6905) | valid 4.1103 eff_dim 22.9 *
+epoch 69/200 [00:00:02.0] lr 1.48e-04 | train 3.9307 (inv 0.7690 var 1.4833 cov 1.6783) | valid 4.1219 eff_dim 22.8
+epoch 70/200 [00:00:02.0] lr 1.47e-04 | train 3.9001 (inv 0.7635 var 1.4463 cov 1.6903) | valid 4.4231 eff_dim 21.6
+epoch 71/200 [00:00:02.0] lr 1.45e-04 | train 3.8975 (inv 0.7759 var 1.4283 cov 1.6932) | valid 4.3008 eff_dim 22.1
+epoch 72/200 [00:00:02.0] lr 1.44e-04 | train 3.8890 (inv 0.7880 var 1.4104 cov 1.6905) | valid 4.0671 eff_dim 23.4 *
+epoch 73/200 [00:00:02.0] lr 1.43e-04 | train 3.9063 (inv 0.8058 var 1.4041 cov 1.6964) | valid 4.2733 eff_dim 22.2
+epoch 74/200 [00:00:02.0] lr 1.41e-04 | train 3.9130 (inv 0.8136 var 1.4128 cov 1.6866) | valid 4.1142 eff_dim 22.8
+epoch 75/200 [00:00:02.0] lr 1.40e-04 | train 3.8614 (inv 0.7790 var 1.3868 cov 1.6956) | valid 4.4543 eff_dim 21.6
+epoch 76/200 [00:00:02.0] lr 1.38e-04 | train 3.8966 (inv 0.8183 var 1.3809 cov 1.6973) | valid 4.3302 eff_dim 21.8
+epoch 77/200 [00:00:02.0] lr 1.37e-04 | train 3.8881 (inv 0.8009 var 1.3898 cov 1.6975) | valid 4.1717 eff_dim 22.8
+epoch 78/200 [00:00:02.0] lr 1.35e-04 | train 3.8652 (inv 0.8002 var 1.3612 cov 1.7039) | valid 4.0263 eff_dim 23.7 *
+epoch 79/200 [00:00:02.0] lr 1.34e-04 | train 3.8643 (inv 0.8151 var 1.3464 cov 1.7028) | valid 4.3506 eff_dim 22.3
+epoch 80/200 [00:00:02.0] lr 1.32e-04 | train 3.8484 (inv 0.8037 var 1.3494 cov 1.6952) | valid 4.3415 eff_dim 22.2
+epoch 81/200 [00:00:02.0] lr 1.31e-04 | train 3.8462 (inv 0.8062 var 1.3287 cov 1.7114) | valid 4.2019 eff_dim 22.9
+epoch 82/200 [00:00:02.0] lr 1.29e-04 | train 3.8201 (inv 0.7969 var 1.3186 cov 1.7047) | valid 4.1689 eff_dim 23.2
+epoch 83/200 [00:00:02.0] lr 1.28e-04 | train 3.8260 (inv 0.8019 var 1.2987 cov 1.7254) | valid 4.0888 eff_dim 23.4
+epoch 84/200 [00:00:02.0] lr 1.26e-04 | train 3.8372 (inv 0.8188 var 1.3028 cov 1.7156) | valid 4.1046 eff_dim 23.4
+epoch 85/200 [00:00:02.0] lr 1.25e-04 | train 3.8203 (inv 0.8201 var 1.2901 cov 1.7101) | valid 4.3334 eff_dim 22.4
+epoch 86/200 [00:00:02.0] lr 1.23e-04 | train 3.8213 (inv 0.8245 var 1.2759 cov 1.7209) | valid 4.2511 eff_dim 22.5
+epoch 87/200 [00:00:02.0] lr 1.22e-04 | train 3.8205 (inv 0.8295 var 1.2707 cov 1.7203) | valid 4.2437 eff_dim 22.9
+epoch 88/200 [00:00:02.0] lr 1.20e-04 | train 3.8341 (inv 0.8418 var 1.2807 cov 1.7116) | valid 4.0043 eff_dim 23.8 *
+epoch 89/200 [00:00:02.0] lr 1.19e-04 | train 3.8315 (inv 0.8436 var 1.2696 cov 1.7184) | valid 4.1845 eff_dim 23.3
+epoch 90/200 [00:00:02.0] lr 1.17e-04 | train 3.8116 (inv 0.8225 var 1.2703 cov 1.7187) | valid 4.0017 eff_dim 23.9 *
+epoch 91/200 [00:00:02.0] lr 1.16e-04 | train 3.7912 (inv 0.8269 var 1.2442 cov 1.7201) | valid 4.0888 eff_dim 23.5
+epoch 92/200 [00:00:02.0] lr 1.14e-04 | train 3.8051 (inv 0.8264 var 1.2401 cov 1.7386) | valid 4.0643 eff_dim 23.5
+epoch 93/200 [00:00:02.0] lr 1.13e-04 | train 3.8029 (inv 0.8376 var 1.2433 cov 1.7220) | valid 4.2527 eff_dim 22.7
+epoch 94/200 [00:00:02.0] lr 1.11e-04 | train 3.8147 (inv 0.8460 var 1.2515 cov 1.7172) | valid 4.4965 eff_dim 22.0
+epoch 95/200 [00:00:02.0] lr 1.09e-04 | train 3.7860 (inv 0.8312 var 1.2373 cov 1.7175) | valid 4.0402 eff_dim 24.0
+epoch 96/200 [00:00:02.0] lr 1.08e-04 | train 3.7839 (inv 0.8328 var 1.2216 cov 1.7295) | valid 4.1544 eff_dim 23.3
+epoch 97/200 [00:00:02.0] lr 1.06e-04 | train 3.8005 (inv 0.8530 var 1.2192 cov 1.7282) | valid 4.3711 eff_dim 22.6
+epoch 98/200 [00:00:02.0] lr 1.05e-04 | train 3.7848 (inv 0.8434 var 1.2280 cov 1.7134) | valid 4.2358 eff_dim 23.0
+epoch 99/200 [00:00:02.0] lr 1.03e-04 | train 3.7880 (inv 0.8405 var 1.2225 cov 1.7250) | valid 4.0883 eff_dim 23.6
+epoch 100/200 [00:00:02.0] lr 1.02e-04 | train 3.7764 (inv 0.8510 var 1.2096 cov 1.7158) | valid 4.1663 eff_dim 23.4
+epoch 101/200 [00:00:02.0] lr 1.00e-04 | train 3.7759 (inv 0.8613 var 1.2006 cov 1.7140) | valid 4.2245 eff_dim 23.0
+epoch 102/200 [00:00:02.0] lr 9.84e-05 | train 3.7720 (inv 0.8517 var 1.2041 cov 1.7162) | valid 4.4614 eff_dim 22.4
+epoch 103/200 [00:00:02.0] lr 9.69e-05 | train 3.7614 (inv 0.8403 var 1.2002 cov 1.7210) | valid 4.0081 eff_dim 24.2
+epoch 104/200 [00:00:02.0] lr 9.53e-05 | train 3.7656 (inv 0.8585 var 1.1914 cov 1.7158) | valid 4.0824 eff_dim 23.8
+epoch 105/200 [00:00:02.0] lr 9.37e-05 | train 3.7461 (inv 0.8428 var 1.1876 cov 1.7157) | valid 4.2829 eff_dim 23.1
+epoch 106/200 [00:00:02.0] lr 9.22e-05 | train 3.7720 (inv 0.8708 var 1.1820 cov 1.7192) | valid 4.2078 eff_dim 23.3
+epoch 107/200 [00:00:02.0] lr 9.06e-05 | train 3.7630 (inv 0.8554 var 1.1953 cov 1.7123) | valid 4.0642 eff_dim 24.0
+epoch 108/200 [00:00:02.0] lr 8.90e-05 | train 3.7437 (inv 0.8504 var 1.1757 cov 1.7176) | valid 4.0335 eff_dim 24.1
+epoch 109/200 [00:00:02.0] lr 8.75e-05 | train 3.7173 (inv 0.8408 var 1.1726 cov 1.7040) | valid 4.0179 eff_dim 24.2
+epoch 110/200 [00:00:02.0] lr 8.59e-05 | train 3.7340 (inv 0.8710 var 1.1524 cov 1.7107) | valid 4.2374 eff_dim 23.3
+epoch 111/200 [00:00:02.0] lr 8.44e-05 | train 3.7428 (inv 0.8767 var 1.1537 cov 1.7124) | valid 4.0085 eff_dim 24.5
+epoch 112/200 [00:00:02.0] lr 8.28e-05 | train 3.7261 (inv 0.8736 var 1.1445 cov 1.7080) | valid 4.0913 eff_dim 24.0
+epoch 113/200 [00:00:02.0] lr 8.13e-05 | train 3.7071 (inv 0.8543 var 1.1330 cov 1.7198) | valid 4.5167 eff_dim 22.6
+epoch 114/200 [00:00:02.0] lr 7.97e-05 | train 3.7381 (inv 0.8848 var 1.1347 cov 1.7187) | valid 4.0388 eff_dim 24.4
+epoch 115/200 [00:00:02.0] lr 7.82e-05 | train 3.7254 (inv 0.8786 var 1.1324 cov 1.7144) | valid 4.0611 eff_dim 24.1
+epoch 116/200 [00:00:02.0] lr 7.67e-05 | train 3.7003 (inv 0.8699 var 1.1242 cov 1.7061) | valid 4.5593 eff_dim 22.4
+epoch 117/200 [00:00:02.0] lr 7.51e-05 | train 3.7074 (inv 0.8743 var 1.1075 cov 1.7257) | valid 4.2859 eff_dim 23.2
+epoch 118/200 [00:00:02.0] lr 7.36e-05 | train 3.6931 (inv 0.8767 var 1.1055 cov 1.7109) | valid 4.0902 eff_dim 24.0
+epoch 119/200 [00:00:02.0] lr 7.21e-05 | train 3.6912 (inv 0.8755 var 1.1031 cov 1.7126) | valid 4.0696 eff_dim 24.3
+epoch 120/200 [00:00:02.0] lr 7.06e-05 | train 3.6980 (inv 0.8881 var 1.0871 cov 1.7228) | valid 4.1024 eff_dim 24.1
+epoch 121/200 [00:00:02.0] lr 6.91e-05 | train 3.6971 (inv 0.8883 var 1.0975 cov 1.7114) | valid 4.0719 eff_dim 24.2
+epoch 122/200 [00:00:02.0] lr 6.76e-05 | train 3.7065 (inv 0.9019 var 1.0905 cov 1.7141) | valid 4.1509 eff_dim 23.9
+epoch 123/200 [00:00:02.0] lr 6.61e-05 | train 3.7041 (inv 0.8974 var 1.0930 cov 1.7137) | valid 4.1222 eff_dim 24.0
+epoch 124/200 [00:00:02.0] lr 6.47e-05 | train 3.7122 (inv 0.9099 var 1.0958 cov 1.7066) | valid 3.9400 eff_dim 25.0 *
+epoch 125/200 [00:00:02.0] lr 6.32e-05 | train 3.7030 (inv 0.8988 var 1.0810 cov 1.7231) | valid 4.0767 eff_dim 24.2
+epoch 126/200 [00:00:02.0] lr 6.17e-05 | train 3.6873 (inv 0.8824 var 1.0967 cov 1.7082) | valid 4.3776 eff_dim 23.2
+epoch 127/200 [00:00:02.0] lr 6.03e-05 | train 3.6775 (inv 0.8918 var 1.0845 cov 1.7012) | valid 4.0404 eff_dim 24.5
+epoch 128/200 [00:00:02.0] lr 5.88e-05 | train 3.6567 (inv 0.8836 var 1.0613 cov 1.7119) | valid 3.9244 eff_dim 25.1 *
+epoch 129/200 [00:00:02.0] lr 5.74e-05 | train 3.6582 (inv 0.8890 var 1.0532 cov 1.7159) | valid 3.9887 eff_dim 24.8
+epoch 130/200 [00:00:02.0] lr 5.60e-05 | train 3.6848 (inv 0.9130 var 1.0497 cov 1.7221) | valid 3.9430 eff_dim 25.1
+epoch 131/200 [00:00:02.0] lr 5.46e-05 | train 3.6709 (inv 0.8940 var 1.0518 cov 1.7251) | valid 4.1373 eff_dim 24.1
+epoch 132/200 [00:00:02.0] lr 5.32e-05 | train 3.6746 (inv 0.9068 var 1.0528 cov 1.7150) | valid 3.9785 eff_dim 24.8
+epoch 133/200 [00:00:02.0] lr 5.18e-05 | train 3.6673 (inv 0.9125 var 1.0494 cov 1.7053) | valid 4.0032 eff_dim 24.7
+epoch 134/200 [00:00:02.0] lr 5.05e-05 | train 3.6635 (inv 0.8907 var 1.0493 cov 1.7236) | valid 3.8700 eff_dim 25.4 *
+epoch 135/200 [00:00:02.0] lr 4.91e-05 | train 3.6789 (inv 0.9140 var 1.0487 cov 1.7162) | valid 3.9117 eff_dim 25.3
+epoch 136/200 [00:00:02.0] lr 4.78e-05 | train 3.6465 (inv 0.9003 var 1.0371 cov 1.7091) | valid 4.5887 eff_dim 22.8
+epoch 137/200 [00:00:02.0] lr 4.64e-05 | train 3.6686 (inv 0.9213 var 1.0377 cov 1.7096) | valid 3.9775 eff_dim 24.9
+epoch 138/200 [00:00:02.0] lr 4.51e-05 | train 3.6749 (inv 0.9187 var 1.0338 cov 1.7224) | valid 4.1826 eff_dim 23.9
+epoch 139/200 [00:00:02.0] lr 4.38e-05 | train 3.6445 (inv 0.9080 var 1.0307 cov 1.7058) | valid 4.2844 eff_dim 23.8
+epoch 140/200 [00:00:02.0] lr 4.25e-05 | train 3.6540 (inv 0.9157 var 1.0251 cov 1.7132) | valid 3.8939 eff_dim 25.5
+epoch 141/200 [00:00:02.0] lr 4.12e-05 | train 3.6442 (inv 0.9167 var 1.0126 cov 1.7149) | valid 3.9449 eff_dim 25.3
+epoch 142/200 [00:00:02.0] lr 4.00e-05 | train 3.6440 (inv 0.9165 var 1.0068 cov 1.7206) | valid 4.1527 eff_dim 24.2
+epoch 143/200 [00:00:02.0] lr 3.87e-05 | train 3.6477 (inv 0.9065 var 1.0119 cov 1.7292) | valid 4.0290 eff_dim 24.8
+epoch 144/200 [00:00:02.0] lr 3.75e-05 | train 3.6408 (inv 0.9218 var 1.0058 cov 1.7132) | valid 4.0266 eff_dim 24.8
+epoch 145/200 [00:00:02.0] lr 3.63e-05 | train 3.6338 (inv 0.9089 var 1.0084 cov 1.7164) | valid 4.3623 eff_dim 23.7
+epoch 146/200 [00:00:02.0] lr 3.51e-05 | train 3.6628 (inv 0.9272 var 1.0063 cov 1.7293) | valid 4.0119 eff_dim 24.9
+epoch 147/200 [00:00:02.0] lr 3.39e-05 | train 3.6562 (inv 0.9290 var 1.0128 cov 1.7144) | valid 5.1773 eff_dim 21.5
+epoch 148/200 [00:00:02.0] lr 3.27e-05 | train 3.6418 (inv 0.9253 var 0.9983 cov 1.7182) | valid 3.8799 eff_dim 25.7
+epoch 149/200 [00:00:02.0] lr 3.15e-05 | train 3.6208 (inv 0.9047 var 1.0039 cov 1.7122) | valid 4.1296 eff_dim 24.6
+epoch 150/200 [00:00:02.0] lr 3.04e-05 | train 3.6374 (inv 0.9195 var 0.9999 cov 1.7179) | valid 4.1680 eff_dim 24.3
+epoch 151/200 [00:00:02.0] lr 2.93e-05 | train 3.6375 (inv 0.9221 var 0.9934 cov 1.7221) | valid 4.1658 eff_dim 24.3
+epoch 152/200 [00:00:02.0] lr 2.82e-05 | train 3.6047 (inv 0.9030 var 0.9884 cov 1.7132) | valid 3.9836 eff_dim 25.1
+epoch 153/200 [00:00:02.0] lr 2.71e-05 | train 3.6360 (inv 0.9261 var 0.9839 cov 1.7260) | valid 4.0785 eff_dim 24.6
+epoch 154/200 [00:00:02.0] lr 2.60e-05 | train 3.6446 (inv 0.9257 var 0.9850 cov 1.7339) | valid 3.9562 eff_dim 25.1
+epoch 155/200 [00:00:02.0] lr 2.50e-05 | train 3.6337 (inv 0.9275 var 0.9868 cov 1.7194) | valid 3.9568 eff_dim 25.1
+epoch 156/200 [00:00:02.0] lr 2.40e-05 | train 3.6473 (inv 0.9395 var 0.9925 cov 1.7154) | valid 4.3131 eff_dim 23.9
+epoch 157/200 [00:00:02.0] lr 2.29e-05 | train 3.6315 (inv 0.9241 var 0.9839 cov 1.7235) | valid 4.1506 eff_dim 24.5
+epoch 158/200 [00:00:02.0] lr 2.20e-05 | train 3.6348 (inv 0.9330 var 0.9817 cov 1.7201) | valid 3.9975 eff_dim 25.1
+epoch 159/200 [00:00:02.0] lr 2.10e-05 | train 3.6348 (inv 0.9203 var 0.9901 cov 1.7244) | valid 4.2044 eff_dim 24.2
+epoch 160/200 [00:00:02.0] lr 2.00e-05 | train 3.6143 (inv 0.9220 var 0.9799 cov 1.7124) | valid 4.0325 eff_dim 24.9
+epoch 161/200 [00:00:02.0] lr 1.91e-05 | train 3.6278 (inv 0.9363 var 0.9748 cov 1.7167) | valid 3.9613 eff_dim 25.2
+epoch 162/200 [00:00:02.0] lr 1.82e-05 | train 3.6140 (inv 0.9152 var 0.9816 cov 1.7172) | valid 4.4188 eff_dim 23.5
+epoch 163/200 [00:00:02.0] lr 1.73e-05 | train 3.6409 (inv 0.9316 var 0.9794 cov 1.7299) | valid 4.1654 eff_dim 24.3
+epoch 164/200 [00:00:02.0] lr 1.64e-05 | train 3.6318 (inv 0.9298 var 0.9782 cov 1.7239) | valid 4.0707 eff_dim 24.7
+epoch 165/200 [00:00:02.0] lr 1.56e-05 | train 3.6276 (inv 0.9272 var 0.9755 cov 1.7249) | valid 3.9306 eff_dim 25.5
+epoch 166/200 [00:00:02.0] lr 1.47e-05 | train 3.6214 (inv 0.9323 var 0.9744 cov 1.7148) | valid 4.0511 eff_dim 24.8
+epoch 167/200 [00:00:02.0] lr 1.39e-05 | train 3.6150 (inv 0.9117 var 0.9758 cov 1.7275) | valid 4.0292 eff_dim 24.9
+epoch 168/200 [00:00:02.0] lr 1.31e-05 | train 3.6401 (inv 0.9370 var 0.9720 cov 1.7311) | valid 4.1306 eff_dim 24.6
+epoch 169/200 [00:00:02.0] lr 1.24e-05 | train 3.6207 (inv 0.9232 var 0.9728 cov 1.7247) | valid 4.2494 eff_dim 24.1
+epoch 170/200 [00:00:02.0] lr 1.16e-05 | train 3.6092 (inv 0.9174 var 0.9646 cov 1.7273) | valid 4.1511 eff_dim 24.5
+epoch 171/200 [00:00:02.0] lr 1.09e-05 | train 3.6292 (inv 0.9330 var 0.9755 cov 1.7206) | valid 4.2707 eff_dim 24.1
+epoch 172/200 [00:00:02.0] lr 1.02e-05 | train 3.6047 (inv 0.9176 var 0.9603 cov 1.7268) | valid 4.0796 eff_dim 24.7
+epoch 173/200 [00:00:02.0] lr 9.52e-06 | train 3.6318 (inv 0.9384 var 0.9663 cov 1.7270) | valid 3.9343 eff_dim 25.3
+epoch 174/200 [00:00:02.0] lr 8.86e-06 | train 3.6167 (inv 0.9204 var 0.9708 cov 1.7255) | valid 4.2636 eff_dim 24.0
+epoch 175/200 [00:00:02.0] lr 8.22e-06 | train 3.6284 (inv 0.9276 var 0.9719 cov 1.7288) | valid 3.9389 eff_dim 25.5
+epoch 176/200 [00:00:02.0] lr 7.61e-06 | train 3.6205 (inv 0.9378 var 0.9675 cov 1.7152) | valid 4.2679 eff_dim 24.2
+epoch 177/200 [00:00:02.0] lr 7.02e-06 | train 3.6357 (inv 0.9407 var 0.9678 cov 1.7272) | valid 4.1840 eff_dim 24.3
+epoch 178/200 [00:00:02.0] lr 6.46e-06 | train 3.6365 (inv 0.9425 var 0.9670 cov 1.7270) | valid 3.9143 eff_dim 25.4
+epoch 179/200 [00:00:02.0] lr 5.91e-06 | train 3.6076 (inv 0.9242 var 0.9639 cov 1.7195) | valid 3.9682 eff_dim 25.3
+epoch 180/200 [00:00:02.0] lr 5.39e-06 | train 3.6297 (inv 0.9487 var 0.9621 cov 1.7189) | valid 4.3080 eff_dim 23.9
+epoch 181/200 [00:00:02.0] lr 4.89e-06 | train 3.6167 (inv 0.9411 var 0.9646 cov 1.7110) | valid 4.1223 eff_dim 24.6
+epoch 182/200 [00:00:02.0] lr 4.42e-06 | train 3.6175 (inv 0.9252 var 0.9602 cov 1.7321) | valid 4.1713 eff_dim 24.3
+epoch 183/200 [00:00:02.0] lr 3.97e-06 | train 3.6114 (inv 0.9216 var 0.9649 cov 1.7248) | valid 4.2758 eff_dim 24.1
+epoch 184/200 [00:00:02.0] lr 3.54e-06 | train 3.6298 (inv 0.9412 var 0.9675 cov 1.7211) | valid 4.1984 eff_dim 24.4
+epoch 185/200 [00:00:02.0] lr 3.14e-06 | train 3.6063 (inv 0.9163 var 0.9662 cov 1.7239) | valid 3.9037 eff_dim 25.5
+epoch 186/200 [00:00:02.0] lr 2.76e-06 | train 3.6153 (inv 0.9382 var 0.9543 cov 1.7228) | valid 4.2710 eff_dim 24.1
+epoch 187/200 [00:00:02.0] lr 2.41e-06 | train 3.6217 (inv 0.9359 var 0.9584 cov 1.7274) | valid 3.9077 eff_dim 25.6
+epoch 188/200 [00:00:02.0] lr 2.08e-06 | train 3.6311 (inv 0.9481 var 0.9595 cov 1.7235) | valid 4.1490 eff_dim 24.5
+epoch 189/200 [00:00:02.0] lr 1.77e-06 | train 3.6145 (inv 0.9191 var 0.9657 cov 1.7297) | valid 4.0122 eff_dim 25.0
+epoch 190/200 [00:00:02.0] lr 1.49e-06 | train 3.6266 (inv 0.9386 var 0.9641 cov 1.7240) | valid 4.0477 eff_dim 24.9
+epoch 191/200 [00:00:02.0] lr 1.23e-06 | train 3.6397 (inv 0.9559 var 0.9624 cov 1.7214) | valid 4.0002 eff_dim 25.1
+epoch 192/200 [00:00:02.0] lr 9.98e-07 | train 3.6157 (inv 0.9267 var 0.9604 cov 1.7287) | valid 4.0887 eff_dim 24.7
+epoch 193/200 [00:00:02.0] lr 7.89e-07 | train 3.6209 (inv 0.9294 var 0.9618 cov 1.7297) | valid 3.9545 eff_dim 25.3
+epoch 194/200 [00:00:02.0] lr 6.04e-07 | train 3.6235 (inv 0.9300 var 0.9707 cov 1.7228) | valid 4.1303 eff_dim 24.6
+epoch 195/200 [00:00:02.0] lr 4.44e-07 | train 3.6231 (inv 0.9371 var 0.9652 cov 1.7208) | valid 3.9750 eff_dim 25.2
+epoch 196/200 [00:00:02.0] lr 3.08e-07 | train 3.6110 (inv 0.9179 var 0.9605 cov 1.7326) | valid 4.0294 eff_dim 24.9
+epoch 197/200 [00:00:02.0] lr 1.97e-07 | train 3.6219 (inv 0.9433 var 0.9601 cov 1.7186) | valid 3.9209 eff_dim 25.4
+epoch 198/200 [00:00:02.0] lr 1.11e-07 | train 3.6132 (inv 0.9244 var 0.9611 cov 1.7277) | valid 3.9497 eff_dim 25.4
+epoch 199/200 [00:00:02.0] lr 4.93e-08 | train 3.6102 (inv 0.9254 var 0.9603 cov 1.7245) | valid 4.0706 eff_dim 24.8
+epoch 200/200 [00:00:02.0] lr 1.23e-08 | train 3.6108 (inv 0.9312 var 0.9570 cov 1.7226) | valid 4.0628 eff_dim 24.7

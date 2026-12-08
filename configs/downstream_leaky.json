@@ -1,0 +1,15 @@
+{
+  "run_name": "downstream_leaky",
+  "pretrain_run": "/pscratch/sd/w/wxs0703/phy33788/runs/vicreg_lognormal_leaky",
+  "out_root": "/pscratch/sd/w/wxs0703/phy33788/runs",
+  "seed": 42,
+  "model": {"hidden_units": [256, 256]},
+  "train": {
+    "epochs": 200,
+    "batch_size": 200,
+    "lr": 1e-3,
+    "weight_decay": 0.01,
+    "plateau_factor": 0.2,
+    "plateau_patience": 10
+  }
+}

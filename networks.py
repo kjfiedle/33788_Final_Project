@@ -160,3 +160,30 @@ class VICRegLoss(nn.Module):
             return total_loss, sim_component, var_component, cov_component, eff_dim_z1, eff_dim_z2
         else:
             return total_loss
+
+class GaussianPosteriorNet(nn.Module):
+    """Summaries -> Gaussian posterior over parameters: mean and Cholesky factor L of the covariance (Cov = L L^T).
+
+    MLP as the authors' inference net (expander-style: Linear -> BatchNorm1d -> ReLU per hidden layer).
+    Outputs n_params means and n_params(n_params+1)/2 lower-triangle entries; the diagonal goes through softplus.
+    """
+
+    def __init__(self, in_dim=16, n_params=2, hidden_units=(256, 256)):
+        super().__init__()
+        self.n_params = n_params
+        n_tril = n_params * (n_params + 1) // 2
+        self.net = make_expander(in_dim, [*hidden_units, n_params + n_tril])
+        self.register_buffer("tril", torch.tril_indices(n_params, n_params), persistent=False)
+
+    def forward(self, s):
+        out = self.net(s)
+        mean = out[:, :self.n_params]
+        L = out.new_zeros(len(s), self.n_params, self.n_params)
+        L[:, self.tril[0], self.tril[1]] = out[:, self.n_params:]
+        L = torch.tril(L, -1) + torch.diag_embed(F.softplus(torch.diagonal(L, dim1=-2, dim2=-1)))
+        return mean, L
+
+
+def gaussian_nll(mean, L, theta):
+    """Mean negative log-likelihood of theta under N(mean, L L^T)."""
+    return -torch.distributions.MultivariateNormal(mean, scale_tril=L).log_prob(theta).mean()

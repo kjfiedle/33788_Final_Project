@@ -1,0 +1,205 @@
+job 62843987 on nid003628, config configs/downstream_relu.json, script train_downstream.py
+summaries in 00:00:34.2: train (80000, 16), valid (10000, 16), test (10000, 16)
+epoch 1/200 [00:00:16.4] lr 1.00e-03 | train -0.8711 | valid -2.1003 *
+epoch 2/200 [00:00:01.2] lr 1.00e-03 | train -2.4426 | valid -3.3226 *
+epoch 3/200 [00:00:01.1] lr 1.00e-03 | train -1.2494 | valid -1.4734
+epoch 4/200 [00:00:01.2] lr 1.00e-03 | train -2.6991 | valid -4.2283 *
+epoch 5/200 [00:00:01.2] lr 1.00e-03 | train -3.9639 | valid -4.2207
+epoch 6/200 [00:00:01.2] lr 1.00e-03 | train -4.1563 | valid -3.4813
+epoch 7/200 [00:00:01.1] lr 1.00e-03 | train -3.5554 | valid -4.3492 *
+epoch 8/200 [00:00:01.2] lr 1.00e-03 | train -4.2564 | valid -4.6968 *
+epoch 9/200 [00:00:01.2] lr 1.00e-03 | train -4.5217 | valid -4.9606 *
+epoch 10/200 [00:00:01.1] lr 1.00e-03 | train -3.2401 | valid 0.3953
+epoch 11/200 [00:00:01.2] lr 1.00e-03 | train -1.9017 | valid -3.5952
+epoch 12/200 [00:00:01.1] lr 1.00e-03 | train -3.9960 | valid -4.1926
+epoch 13/200 [00:00:01.2] lr 1.00e-03 | train -4.6389 | valid -4.7224
+epoch 14/200 [00:00:01.2] lr 1.00e-03 | train -4.6597 | valid -5.2080 *
+epoch 15/200 [00:00:01.1] lr 1.00e-03 | train -4.5543 | valid -5.2550 *
+epoch 16/200 [00:00:01.2] lr 1.00e-03 | train -4.9178 | valid -5.1075
+epoch 17/200 [00:00:01.1] lr 1.00e-03 | train -5.0495 | valid -4.6232
+epoch 18/200 [00:00:01.2] lr 1.00e-03 | train -5.1072 | valid -5.5824 *
+epoch 19/200 [00:00:01.2] lr 1.00e-03 | train -4.5810 | valid -4.5759
+epoch 20/200 [00:00:01.1] lr 1.00e-03 | train -5.2477 | valid -5.4175
+epoch 21/200 [00:00:01.2] lr 1.00e-03 | train -5.2690 | valid -5.4861
+epoch 22/200 [00:00:01.2] lr 1.00e-03 | train -5.3383 | valid -5.6395 *
+epoch 23/200 [00:00:01.1] lr 1.00e-03 | train -5.4121 | valid -5.5543
+epoch 24/200 [00:00:01.1] lr 1.00e-03 | train -5.4301 | valid -5.8372 *
+epoch 25/200 [00:00:01.2] lr 1.00e-03 | train -5.5337 | valid -5.9668 *
+epoch 26/200 [00:00:01.1] lr 1.00e-03 | train -5.5465 | valid -5.6888
+epoch 27/200 [00:00:01.1] lr 1.00e-03 | train -5.6009 | valid -5.7859
+epoch 28/200 [00:00:01.1] lr 1.00e-03 | train -5.5599 | valid -5.8694
+epoch 29/200 [00:00:01.1] lr 1.00e-03 | train -5.6761 | valid -5.8917
+epoch 30/200 [00:00:01.1] lr 1.00e-03 | train -5.7110 | valid -5.9182
+epoch 31/200 [00:00:01.1] lr 1.00e-03 | train -5.7394 | valid -5.8699
+epoch 32/200 [00:00:01.1] lr 1.00e-03 | train -5.7495 | valid -5.7739
+epoch 33/200 [00:00:01.1] lr 1.00e-03 | train -5.7473 | valid -5.6056
+epoch 34/200 [00:00:01.1] lr 1.00e-03 | train -5.8127 | valid -5.9148
+epoch 35/200 [00:00:01.2] lr 1.00e-03 | train -5.7648 | valid -6.0932 *
+epoch 36/200 [00:00:01.1] lr 1.00e-03 | train -5.8544 | valid -5.9340
+epoch 37/200 [00:00:01.1] lr 1.00e-03 | train -5.8897 | valid -5.7883
+epoch 38/200 [00:00:01.1] lr 1.00e-03 | train -5.8656 | valid -5.8391
+epoch 39/200 [00:00:01.1] lr 1.00e-03 | train -5.8871 | valid -5.8578
+epoch 40/200 [00:00:01.1] lr 1.00e-03 | train -5.8995 | valid -5.8586
+epoch 41/200 [00:00:01.1] lr 1.00e-03 | train -5.8703 | valid -6.1226 *
+epoch 42/200 [00:00:01.1] lr 1.00e-03 | train -5.9555 | valid -6.1471 *
+epoch 43/200 [00:00:01.1] lr 1.00e-03 | train -5.9291 | valid -5.8765
+epoch 44/200 [00:00:01.2] lr 1.00e-03 | train -5.9560 | valid -6.1556 *
+epoch 45/200 [00:00:01.1] lr 1.00e-03 | train -5.9890 | valid -6.1299
+epoch 46/200 [00:00:01.2] lr 1.00e-03 | train -5.9918 | valid -6.2015 *
+epoch 47/200 [00:00:01.2] lr 1.00e-03 | train -5.9855 | valid -6.1339
+epoch 48/200 [00:00:01.2] lr 1.00e-03 | train -5.9786 | valid -6.0059
+epoch 49/200 [00:00:01.1] lr 1.00e-03 | train -6.0411 | valid -5.9906
+epoch 50/200 [00:00:01.2] lr 1.00e-03 | train -6.0255 | valid -6.0909
+epoch 51/200 [00:00:01.1] lr 1.00e-03 | train -6.0523 | valid -6.1150
+epoch 52/200 [00:00:01.1] lr 1.00e-03 | train -6.0033 | valid -6.0285
+epoch 53/200 [00:00:01.2] lr 1.00e-03 | train -6.0353 | valid -6.1678
+epoch 54/200 [00:00:01.1] lr 1.00e-03 | train -6.0710 | valid -6.2165 *
+epoch 55/200 [00:00:01.2] lr 1.00e-03 | train -6.0673 | valid -6.0970
+epoch 56/200 [00:00:01.2] lr 1.00e-03 | train -6.0749 | valid -5.9179
+epoch 57/200 [00:00:01.2] lr 1.00e-03 | train -6.0984 | valid -6.2238 *
+epoch 58/200 [00:00:01.2] lr 1.00e-03 | train -6.1064 | valid -6.2398 *
+epoch 59/200 [00:00:01.2] lr 1.00e-03 | train -6.0837 | valid -6.1775
+epoch 60/200 [00:00:01.2] lr 1.00e-03 | train -6.1260 | valid -6.2559 *
+epoch 61/200 [00:00:01.1] lr 1.00e-03 | train -6.1152 | valid -6.0465
+epoch 62/200 [00:00:01.2] lr 1.00e-03 | train -6.1146 | valid -6.2787 *
+epoch 63/200 [00:00:01.2] lr 1.00e-03 | train -6.1153 | valid -6.2150
+epoch 64/200 [00:00:01.1] lr 1.00e-03 | train -6.1300 | valid -6.2137
+epoch 65/200 [00:00:01.1] lr 1.00e-03 | train -6.1505 | valid -6.0583
+epoch 66/200 [00:00:01.2] lr 1.00e-03 | train -6.1602 | valid -6.2146
+epoch 67/200 [00:00:01.1] lr 1.00e-03 | train -6.1580 | valid -6.2226
+epoch 68/200 [00:00:01.1] lr 1.00e-03 | train -6.1761 | valid -6.2543
+epoch 69/200 [00:00:01.2] lr 1.00e-03 | train -6.1772 | valid -6.3108 *
+epoch 70/200 [00:00:01.1] lr 1.00e-03 | train -6.1746 | valid -6.2985
+epoch 71/200 [00:00:01.2] lr 1.00e-03 | train -6.1493 | valid -6.0846
+epoch 72/200 [00:00:01.1] lr 1.00e-03 | train -6.1751 | valid -6.2811
+epoch 73/200 [00:00:01.1] lr 1.00e-03 | train -6.2104 | valid -6.2450
+epoch 74/200 [00:00:01.1] lr 1.00e-03 | train -6.1958 | valid -6.3173 *
+epoch 75/200 [00:00:01.2] lr 1.00e-03 | train -6.2173 | valid -6.2692
+epoch 76/200 [00:00:01.1] lr 1.00e-03 | train -6.2165 | valid -6.2602
+epoch 77/200 [00:00:01.1] lr 1.00e-03 | train -6.1749 | valid -6.2089
+epoch 78/200 [00:00:01.1] lr 1.00e-03 | train -6.2157 | valid -6.0880
+epoch 79/200 [00:00:01.1] lr 1.00e-03 | train -6.1971 | valid -6.1961
+epoch 80/200 [00:00:01.1] lr 1.00e-03 | train -6.2120 | valid -6.3629 *
+epoch 81/200 [00:00:01.1] lr 1.00e-03 | train -6.2014 | valid -6.1588
+epoch 82/200 [00:00:01.2] lr 1.00e-03 | train -6.2270 | valid -6.3189
+epoch 83/200 [00:00:01.1] lr 1.00e-03 | train -6.2322 | valid -5.8986
+epoch 84/200 [00:00:01.1] lr 1.00e-03 | train -6.1967 | valid -5.9898
+epoch 85/200 [00:00:01.1] lr 1.00e-03 | train -6.2319 | valid -6.3395
+epoch 86/200 [00:00:01.1] lr 1.00e-03 | train -6.2327 | valid -6.3016
+epoch 87/200 [00:00:01.1] lr 1.00e-03 | train -6.2523 | valid -6.3218
+epoch 88/200 [00:00:01.1] lr 1.00e-03 | train -6.2540 | valid -6.2389
+epoch 89/200 [00:00:01.2] lr 1.00e-03 | train -6.2423 | valid -6.2641
+epoch 90/200 [00:00:01.2] lr 1.00e-03 | train -6.2447 | valid -6.1410
+epoch 91/200 [00:00:01.1] lr 1.00e-03 | train -6.2379 | valid -6.1572
+epoch 92/200 [00:00:01.2] lr 2.00e-04 | train -6.4659 | valid -6.4996 *
+epoch 93/200 [00:00:01.1] lr 2.00e-04 | train -6.4743 | valid -6.5092 *
+epoch 94/200 [00:00:01.1] lr 2.00e-04 | train -6.4790 | valid -6.5060
+epoch 95/200 [00:00:01.2] lr 2.00e-04 | train -6.4817 | valid -6.4804
+epoch 96/200 [00:00:01.1] lr 2.00e-04 | train -6.4832 | valid -6.5048
+epoch 97/200 [00:00:01.1] lr 2.00e-04 | train -6.4780 | valid -6.4699
+epoch 98/200 [00:00:01.2] lr 2.00e-04 | train -6.4857 | valid -6.5160 *
+epoch 99/200 [00:00:01.2] lr 2.00e-04 | train -6.4854 | valid -6.5360 *
+epoch 100/200 [00:00:01.1] lr 2.00e-04 | train -6.4825 | valid -6.5049
+epoch 101/200 [00:00:01.2] lr 2.00e-04 | train -6.4850 | valid -6.4846
+epoch 102/200 [00:00:01.1] lr 2.00e-04 | train -6.4900 | valid -6.4758
+epoch 103/200 [00:00:01.0] lr 2.00e-04 | train -6.4944 | valid -6.4765
+epoch 104/200 [00:00:01.0] lr 2.00e-04 | train -6.4892 | valid -6.4579
+epoch 105/200 [00:00:01.0] lr 2.00e-04 | train -6.4929 | valid -6.5437 *
+epoch 106/200 [00:00:01.0] lr 2.00e-04 | train -6.4966 | valid -6.5245
+epoch 107/200 [00:00:01.0] lr 2.00e-04 | train -6.4853 | valid -6.5224
+epoch 108/200 [00:00:01.0] lr 2.00e-04 | train -6.4975 | valid -6.5364
+epoch 109/200 [00:00:01.0] lr 2.00e-04 | train -6.4900 | valid -6.5136
+epoch 110/200 [00:00:01.0] lr 2.00e-04 | train -6.4972 | valid -6.5430
+epoch 111/200 [00:00:01.0] lr 2.00e-04 | train -6.4985 | valid -6.4625
+epoch 112/200 [00:00:01.0] lr 2.00e-04 | train -6.4988 | valid -6.5479 *
+epoch 113/200 [00:00:01.0] lr 2.00e-04 | train -6.5008 | valid -6.5252
+epoch 114/200 [00:00:01.0] lr 2.00e-04 | train -6.4990 | valid -6.5564 *
+epoch 115/200 [00:00:01.0] lr 2.00e-04 | train -6.5045 | valid -6.5246
+epoch 116/200 [00:00:01.0] lr 2.00e-04 | train -6.5020 | valid -6.5329
+epoch 117/200 [00:00:01.0] lr 2.00e-04 | train -6.4964 | valid -6.4994
+epoch 118/200 [00:00:01.0] lr 2.00e-04 | train -6.5004 | valid -6.4974
+epoch 119/200 [00:00:01.0] lr 2.00e-04 | train -6.5048 | valid -6.5205
+epoch 120/200 [00:00:01.0] lr 2.00e-04 | train -6.5046 | valid -6.5031
+epoch 121/200 [00:00:01.0] lr 2.00e-04 | train -6.5014 | valid -6.5147
+epoch 122/200 [00:00:01.0] lr 2.00e-04 | train -6.4995 | valid -6.5397
+epoch 123/200 [00:00:01.0] lr 2.00e-04 | train -6.5026 | valid -6.5383
+epoch 124/200 [00:00:01.0] lr 2.00e-04 | train -6.5012 | valid -6.4240
+epoch 125/200 [00:00:01.0] lr 2.00e-04 | train -6.5065 | valid -6.5169
+epoch 126/200 [00:00:01.0] lr 4.00e-05 | train -6.5586 | valid -6.5750 *
+epoch 127/200 [00:00:01.0] lr 4.00e-05 | train -6.5611 | valid -6.5781 *
+epoch 128/200 [00:00:01.0] lr 4.00e-05 | train -6.5599 | valid -6.5642
+epoch 129/200 [00:00:01.0] lr 4.00e-05 | train -6.5582 | valid -6.5697
+epoch 130/200 [00:00:01.0] lr 4.00e-05 | train -6.5640 | valid -6.5733
+epoch 131/200 [00:00:01.0] lr 4.00e-05 | train -6.5579 | valid -6.5569
+epoch 132/200 [00:00:01.0] lr 4.00e-05 | train -6.5628 | valid -6.5301
+epoch 133/200 [00:00:01.0] lr 4.00e-05 | train -6.5628 | valid -6.5612
+epoch 134/200 [00:00:01.0] lr 4.00e-05 | train -6.5651 | valid -6.5759
+epoch 135/200 [00:00:01.0] lr 4.00e-05 | train -6.5591 | valid -6.5727
+epoch 136/200 [00:00:01.0] lr 4.00e-05 | train -6.5576 | valid -6.5725
+epoch 137/200 [00:00:01.0] lr 4.00e-05 | train -6.5615 | valid -6.5756
+epoch 138/200 [00:00:01.0] lr 4.00e-05 | train -6.5611 | valid -6.5867 *
+epoch 139/200 [00:00:01.0] lr 4.00e-05 | train -6.5639 | valid -6.5691
+epoch 140/200 [00:00:01.0] lr 4.00e-05 | train -6.5666 | valid -6.5840
+epoch 141/200 [00:00:01.0] lr 4.00e-05 | train -6.5581 | valid -6.5799
+epoch 142/200 [00:00:01.0] lr 4.00e-05 | train -6.5649 | valid -6.5676
+epoch 143/200 [00:00:01.0] lr 4.00e-05 | train -6.5643 | valid -6.5702
+epoch 144/200 [00:00:01.0] lr 4.00e-05 | train -6.5622 | valid -6.5790
+epoch 145/200 [00:00:01.0] lr 4.00e-05 | train -6.5669 | valid -6.5733
+epoch 146/200 [00:00:01.0] lr 4.00e-05 | train -6.5633 | valid -6.5711
+epoch 147/200 [00:00:01.0] lr 4.00e-05 | train -6.5616 | valid -6.5726
+epoch 148/200 [00:00:01.0] lr 4.00e-05 | train -6.5640 | valid -6.5612
+epoch 149/200 [00:00:01.0] lr 4.00e-05 | train -6.5627 | valid -6.5454
+epoch 150/200 [00:00:01.0] lr 8.00e-06 | train -6.5774 | valid -6.5768
+epoch 151/200 [00:00:01.0] lr 8.00e-06 | train -6.5739 | valid -6.5732
+epoch 152/200 [00:00:01.0] lr 8.00e-06 | train -6.5778 | valid -6.5753
+epoch 153/200 [00:00:01.0] lr 8.00e-06 | train -6.5742 | valid -6.5781
+epoch 154/200 [00:00:01.0] lr 8.00e-06 | train -6.5797 | valid -6.5867 *
+epoch 155/200 [00:00:01.0] lr 8.00e-06 | train -6.5793 | valid -6.5799
+epoch 156/200 [00:00:01.0] lr 8.00e-06 | train -6.5760 | valid -6.5796
+epoch 157/200 [00:00:01.0] lr 8.00e-06 | train -6.5752 | valid -6.5824
+epoch 158/200 [00:00:01.0] lr 8.00e-06 | train -6.5810 | valid -6.5777
+epoch 159/200 [00:00:01.0] lr 8.00e-06 | train -6.5797 | valid -6.5817
+epoch 160/200 [00:00:01.0] lr 8.00e-06 | train -6.5808 | valid -6.5703
+epoch 161/200 [00:00:01.0] lr 8.00e-06 | train -6.5758 | valid -6.5821
+epoch 162/200 [00:00:01.0] lr 8.00e-06 | train -6.5807 | valid -6.5834
+epoch 163/200 [00:00:01.0] lr 8.00e-06 | train -6.5748 | valid -6.5833
+epoch 164/200 [00:00:01.0] lr 8.00e-06 | train -6.5784 | valid -6.5846
+epoch 165/200 [00:00:01.0] lr 8.00e-06 | train -6.5781 | valid -6.5833
+epoch 166/200 [00:00:01.0] lr 1.60e-06 | train -6.5833 | valid -6.5848
+epoch 167/200 [00:00:01.0] lr 1.60e-06 | train -6.5805 | valid -6.5795
+epoch 168/200 [00:00:01.0] lr 1.60e-06 | train -6.5783 | valid -6.5787
+epoch 169/200 [00:00:01.0] lr 1.60e-06 | train -6.5810 | valid -6.5801
+epoch 170/200 [00:00:01.0] lr 1.60e-06 | train -6.5803 | valid -6.5834
+epoch 171/200 [00:00:01.0] lr 1.60e-06 | train -6.5788 | valid -6.5862
+epoch 172/200 [00:00:01.0] lr 1.60e-06 | train -6.5790 | valid -6.5824
+epoch 173/200 [00:00:01.0] lr 1.60e-06 | train -6.5783 | valid -6.5776
+epoch 174/200 [00:00:01.0] lr 1.60e-06 | train -6.5764 | valid -6.5850
+epoch 175/200 [00:00:01.0] lr 1.60e-06 | train -6.5813 | valid -6.5820
+epoch 176/200 [00:00:01.0] lr 1.60e-06 | train -6.5780 | valid -6.5785
+epoch 177/200 [00:00:01.0] lr 1.60e-06 | train -6.5819 | valid -6.5781
+epoch 178/200 [00:00:01.0] lr 1.60e-06 | train -6.5798 | valid -6.5831
+epoch 179/200 [00:00:01.0] lr 1.60e-06 | train -6.5828 | valid -6.5810
+epoch 180/200 [00:00:01.0] lr 1.60e-06 | train -6.5823 | valid -6.5805
+epoch 181/200 [00:00:01.0] lr 1.60e-06 | train -6.5820 | valid -6.5844
+epoch 182/200 [00:00:01.0] lr 1.60e-06 | train -6.5827 | valid -6.5781
+epoch 183/200 [00:00:01.0] lr 3.20e-07 | train -6.5815 | valid -6.5872 *
+epoch 184/200 [00:00:01.0] lr 3.20e-07 | train -6.5829 | valid -6.5814
+epoch 185/200 [00:00:01.0] lr 3.20e-07 | train -6.5829 | valid -6.5849
+epoch 186/200 [00:00:01.0] lr 3.20e-07 | train -6.5824 | valid -6.5816
+epoch 187/200 [00:00:01.0] lr 3.20e-07 | train -6.5791 | valid -6.5793
+epoch 188/200 [00:00:01.0] lr 3.20e-07 | train -6.5830 | valid -6.5775
+epoch 189/200 [00:00:01.0] lr 3.20e-07 | train -6.5779 | valid -6.5820
+epoch 190/200 [00:00:01.0] lr 3.20e-07 | train -6.5833 | valid -6.5819
+epoch 191/200 [00:00:01.0] lr 3.20e-07 | train -6.5811 | valid -6.5832
+epoch 192/200 [00:00:01.0] lr 3.20e-07 | train -6.5839 | valid -6.5863
+epoch 193/200 [00:00:01.0] lr 3.20e-07 | train -6.5794 | valid -6.5851
+epoch 194/200 [00:00:01.0] lr 3.20e-07 | train -6.5820 | valid -6.5796
+epoch 195/200 [00:00:01.0] lr 6.40e-08 | train -6.5796 | valid -6.5780
+epoch 196/200 [00:00:01.0] lr 6.40e-08 | train -6.5802 | valid -6.5823
+epoch 197/200 [00:00:01.0] lr 6.40e-08 | train -6.5799 | valid -6.5879 *
+epoch 198/200 [00:00:01.0] lr 6.40e-08 | train -6.5852 | valid -6.5833
+epoch 199/200 [00:00:01.0] lr 6.40e-08 | train -6.5808 | valid -6.5820
+epoch 200/200 [00:00:01.0] lr 6.40e-08 | train -6.5818 | valid -6.5814
+test NLL -6.5818
+Omega_m: RMSE 0.0140, mean predicted sigma 0.0137, mean |rel err| 3.79%, fraction within 1 sigma 0.687
+sigma_8: RMSE 0.0097, mean predicted sigma 0.0096, mean |rel err| 0.96%, fraction within 1 sigma 0.678
