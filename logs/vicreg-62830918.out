@@ -1,3 +1,0 @@
-job 62830918 on nid001325, config configs/vicreg_lognormal.json
-data loaded in 00:00:28.3: train (8000, 10, 100, 100), valid (1000, 10, 100, 100), norm (-0.019637172359653943, 0.19822710835370905)
-resumed from /pscratch/sd/w/wxs0703/phy33788/runs/vicreg_lognormal/last.pt at epoch 200
