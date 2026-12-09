@@ -8,20 +8,35 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from networks import EncoderCNN, GaussianPosteriorNet, VICRegPretrain, gaussian_nll
-from train import ACTIVATIONS, augment, format_elapsed, save_atomic, seed_everything
+from networks import GaussianPosteriorNet, gaussian_nll
+from train import (
+    augment,
+    build_model,
+    format_elapsed,
+    run_epoch as run_vicreg_epoch,
+    save_atomic,
+    seed_everything,
+)
+from train_downstream import (
+    cosmology_params,
+    run_epoch as run_downstream_epoch,
+    summarize,
+)
 
-# Hardcoded paths matching current setup
 PRETRAIN_DIR = "./models/vicreg_relu"
 DOWNSTREAM_DIR = "./models/downstream_relu"
 LINEAR_DATA = "../lognormal_dataset_linear.npz"
 NONLINEAR_DATA = "../lognormal_dataset_nonlinear.npz"
-OUT_DIR = "./models/finetune_nonlinear"
+OUT_DIR = "./models/finetune_nonlinear_fewshot"
+
+FEWSHOT_N_OM = 10
+FEWSHOT_N_S8 = 10
+FEWSHOT_BATCH_SIZE = 40
 
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Test how many epochs of nonlinear fine-tuning are needed to recover accuracy."
+        description="Few-shot fine-tuning on nonlinear data with exact linear replay."
     )
     parser.add_argument(
         "--mode",
@@ -29,108 +44,130 @@ def parse_args():
         choices=["end_to_end", "downstream"],
         default="end_to_end",
         help=(
-            "'end_to_end' fine-tunes both the CNN encoder and posterior head; "
-            "'downstream' freezes the linear encoder and only adapts GaussianPosteriorNet (default: 'end_to_end')."
+            "'end_to_end' fine-tunes the full VICReg model on matched linear/nonlinear pairs, "
+            "then fine-tunes the downstream head on matched pairs; "
+            "'downstream' freezes the encoder and fine-tunes only the downstream head."
         ),
     )
     parser.add_argument(
-        "--epochs",
+        "--max-epochs",
         type=int,
         default=50,
-        help="Number of fine-tuning epochs on the nonlinear training set.",
+        help="Number of epochs to run per stage (default: 50).",
     )
     parser.add_argument(
         "--batch-size",
         type=int,
-        default=256,
-        help="Training batch size.",
+        default=FEWSHOT_BATCH_SIZE,
+        help="Training batch size (number of paired maps) for few-shot fine-tuning (default: 40).",
     )
-    parser.add_argument(
-        "--encoder-lr",
-        type=float,
-        default=1e-4,
-        help="Learning rate for EncoderCNN when --mode end_to_end.",
-    )
-    parser.add_argument(
-        "--head-lr",
-        type=float,
-        default=5e-4,
-        help="Learning rate for GaussianPosteriorNet.",
-    )
-    parser.add_argument(
-        "--weight-decay",
-        type=float,
-        default=1e-4,
-        help="AdamW weight decay.",
-    )
-    parser.add_argument(
-        "--seed",
-        type=int,
-        default=2,
-        help="Random seed.",
-    )
-    parser.add_argument(
-        "--out-dir",
-        type=str,
-        default=OUT_DIR,
-        help="Directory to save checkpoints, CSV history, and recovery plot (default: '/models/finetune_nonlinear').",
-    )
+    parser.add_argument("--encoder-lr", type=float, default=1e-3, help="Learning rate for VICReg fine-tuning (default: 1e-3).")
+    parser.add_argument("--head-lr", type=float, default=1e-4, help="Learning rate for downstream fine-tuning (default: 1e-4).")
+    parser.add_argument("--seed", type=int, default=2, help="Random seed (default: 2).")
+    parser.add_argument("--out-dir", type=str, default=OUT_DIR, help="Output directory prefix.")
     return parser.parse_args()
 
 
-def build_pretrain_model(cfg):
-    mc = cfg["model"]
-    encoder = EncoderCNN(
-        hidden=mc["hidden"],
-        out_dim=mc["out_dim"],
-        activation=ACTIVATIONS[mc["activation"]],
-    )
-    return VICRegPretrain(
-        backbone=encoder,
-        expander_units=mc["expander_units"],
-        **cfg["loss"],
-    )
-
-
-def load_dataset_splits(data_path, idx, mean_norm, std_norm, device):
-    with np.load(data_path) as f:
-        fields = f["lognormal_fields"]  # (n_om, n_s8, n_real, N, N)
-        om_grid = f["omega_m"]
-        s8_grid = f["sigma_8"]
-
-    n_om, n_s8, n_real, N, _ = fields.shape
-    fields = fields.reshape(n_om * n_s8, n_real, N, N)
-    np.log1p(fields, out=fields)
+def select_uniform_fewshot_train_indices(om_grid, s8_grid, train_idx, n_om_sub=10, n_s8_sub=10):
+    """Select cosmologies uniformly distributed across Omega_m and sigma_8 from the training split."""
+    n_om, n_s8 = len(om_grid), len(s8_grid)
+    om_sub_idx = np.unique(np.round(np.linspace(0, n_om - 1, n_om_sub)).astype(int))
+    s8_sub_idx = np.unique(np.round(np.linspace(0, n_s8 - 1, n_s8_sub)).astype(int))
 
     om_mesh, s8_mesh = np.meshgrid(om_grid, s8_grid, indexing="ij")
-    params = np.stack([om_mesh.ravel(), s8_mesh.ravel()], axis=-1).astype(np.float32)
+    all_coords = np.stack([
+        (om_mesh.ravel() - om_grid.min()) / (om_grid.max() - om_grid.min()),
+        (s8_mesh.ravel() - s8_grid.min()) / (s8_grid.max() - s8_grid.min()),
+    ], axis=-1)
 
-    maps, theta = {}, {}
-    for split in ("train", "valid", "test"):
-        split_idx = idx[split]
-        maps[split] = torch.from_numpy((fields[split_idx] - mean_norm) / std_norm).to(device)
-        theta[split] = torch.from_numpy(params[split_idx]).to(device)
-    return maps, theta
+    train_set = set(int(i) for i in train_idx)
+    train_arr = np.asarray(train_idx, dtype=int)
+    train_coords = all_coords[train_arr]
+
+    selected = []
+    used = set()
+    for i in om_sub_idx:
+        for j in s8_sub_idx:
+            flat_idx = int(i * n_s8 + j)
+            if flat_idx in train_set and flat_idx not in used:
+                chosen = flat_idx
+            else:
+                dists = np.sum((train_coords - all_coords[flat_idx]) ** 2, axis=1)
+                for rank in np.argsort(dists):
+                    cand = int(train_arr[rank])
+                    if cand not in used:
+                        chosen = cand
+                        break
+            used.add(chosen)
+            selected.append(chosen)
+
+    return np.array(selected, dtype=int)
+
+
+def load_dataset_splits(data_path, idx, mean_norm, std_norm, device, splits=("train", "valid", "test"), fewshot=False):
+    with np.load(data_path) as f:
+        fields = f["lognormal_fields"]
+        om_grid = f["omega_m"]
+        s8_grid = f["sigma_8"]
+        n_om, n_s8, n_real, N, _ = fields.shape
+        fields = fields.reshape(n_om * n_s8, n_real, N, N)
+
+    split_indices = dict(idx)
+    if fewshot and "train" in splits:
+        split_indices["train"] = select_uniform_fewshot_train_indices(
+            om_grid, s8_grid, idx["train"], n_om_sub=FEWSHOT_N_OM, n_s8_sub=FEWSHOT_N_S8
+        )
+
+    np.log1p(fields, out=fields)
+    maps = {
+        k: torch.from_numpy((fields[split_indices[k]] - mean_norm) / std_norm).to(device)
+        for k in splits
+    }
+    params = torch.from_numpy(cosmology_params(data_path)).to(device)
+    theta = {
+        k: params[torch.as_tensor(split_indices[k], device=device)].repeat_interleave(n_real, dim=0)
+        for k in splits
+    }
+    return maps, theta, split_indices
+
+
+def run_downstream_epoch_replay(net, s_nonlin, s_lin, theta, batch_size, gen, optimizer, max_grad_norm=1.0):
+    """Train on few-shot nonlinear maps paired 1-to-1 with their exact linear counterparts."""
+    net.train(True)
+    order = torch.randperm(len(s_nonlin), device=s_nonlin.device, generator=gen)
+    n_batch = max(1, len(order) // batch_size)
+    total = torch.zeros((), device=s_nonlin.device)
+
+    for b in range(n_batch):
+        pair_idx = order[b * batch_size : (b + 1) * batch_size]
+
+        s_mix = torch.cat([s_nonlin[pair_idx], s_lin[pair_idx]], dim=0)
+        t_mix = torch.cat([theta[pair_idx], theta[pair_idx]], dim=0)
+
+        loss = gaussian_nll(*net(s_mix), t_mix)
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(net.parameters(), max_grad_norm)
+        optimizer.step()
+        total += loss.detach()
+
+    return (total / n_batch).item()
 
 
 @torch.no_grad()
-def evaluate_split(encoder, net, maps_split, theta_cosmo, device, seed=42, batch_size=1000):
+def evaluate_full_split(encoder, net, maps_split, theta_flat, device, seed=2, batch_size=1000):
     encoder.eval()
     net.eval()
 
-    n_cosmo, n_real, N, _ = maps_split.shape
-    x = maps_split.reshape(n_cosmo * n_real, 1, N, N)
-    theta_true = theta_cosmo.repeat_interleave(n_real, dim=0)
-
+    x = maps_split.flatten(0, 1)[:, None]
     gen = torch.Generator(device=device)
     gen.manual_seed(seed)
 
     means, Ls, nlls = [], [], []
     for i in range(0, len(x), batch_size):
         xb = augment(x[i : i + batch_size], gen)
-        tb = theta_true[i : i + batch_size]
-        sb = encoder(xb)
-        mb, Lb = net(sb)
+        tb = theta_flat[i : i + batch_size]
+        mb, Lb = net(encoder(xb))
         nlls.append(gaussian_nll(mb, Lb, tb).item() * len(xb))
         means.append(mb)
         Ls.append(Lb)
@@ -142,7 +179,7 @@ def evaluate_split(encoder, net, maps_split, theta_cosmo, device, seed=42, batch
 
     mean_np = mean.cpu().numpy()
     sigma_np = sigma.cpu().numpy()
-    true_np = theta_true.cpu().numpy()
+    true_np = theta_flat.cpu().numpy()
 
     err = mean_np - true_np
     mse_om, mse_s8 = np.mean(err**2, axis=0)
@@ -165,121 +202,93 @@ def evaluate_split(encoder, net, maps_split, theta_cosmo, device, seed=42, batch
     }
 
 
-def train_one_epoch(encoder, net, train_maps, train_theta, batch_size, optimizer, gen, end_to_end):
-    if end_to_end:
-        encoder.train()
-    else:
-        encoder.eval()
-    net.train()
+def read_history_csv(csv_path):
+    with open(csv_path, newline="") as f:
+        return [{k: (int(v) if k == "epoch" else float(v)) for k, v in r.items()} for r in csv.DictReader(f)]
 
-    n_cosmo, n_real, N, _ = train_maps.shape
-    order = torch.randperm(n_cosmo, device=train_maps.device, generator=gen)
-    n_batches = max(1, len(order) // batch_size)
-    total_loss = 0.0
 
-    for b in range(n_batches):
-        c_idx = order[b * batch_size : (b + 1) * batch_size]
-        r_idx = torch.randint(n_real, (len(c_idx),), device=train_maps.device, generator=gen)
-        xb = augment(train_maps[c_idx, r_idx][:, None], gen)
-        tb = train_theta[c_idx]
+def plot_recovery_curves(out_dir_prefix, target_metrics, out_path):
+    """Plot validation and test downstream Gaussian NLL loss (nonlinear vs. linear) condensed to y <= 20."""
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
-        if end_to_end:
-            sb = encoder(xb)
-        else:
-            with torch.no_grad():
-                sb = encoder(xb)
+    histories = {}
+    for mode in ("downstream", "end_to_end"):
+        csv_path = os.path.join(f"{out_dir_prefix}_{mode}", "recovery_history.csv")
+        if os.path.exists(csv_path):
+            histories[mode] = read_history_csv(csv_path)
 
-        mean, L = net(sb)
-        loss = gaussian_nll(mean, L, tb)
+    fig, (ax_val, ax_test) = plt.subplots(1, 2, figsize=(11.5, 4.6), dpi=200, sharex=True, sharey=True)
+    styles = {
+        "downstream": ("Downstream-Only", "#7b5ea7", "s"),
+        "end_to_end": ("End-to-End", "#2a7b88", "o"),
+    }
 
-        optimizer.zero_grad(set_to_none=True)
-        loss.backward()
-        optimizer.step()
-        total_loss += loss.item()
+    neg_vals = [target_metrics["nll"]]
+    for mode, rows in histories.items():
+        label, color, marker = styles[mode]
+        epochs = [r["epoch"] for r in rows]
 
-    return total_loss / n_batches
+        val_nonlin = [r["valid_nll"] for r in rows]
+        val_lin = [r["valid_lin_nll"] for r in rows]
+        test_nonlin = [r["nll"] for r in rows]
+        test_lin = [r["lin_nll"] for r in rows]
 
-# first epoch where the loss recovers to linear levels
-def find_recovery_epoch(history, key, target_val, ood_val, fraction):
-    gap = ood_val - target_val
-    if gap <= 0:
-        return 0
-    threshold = ood_val - fraction * gap
-    for row in history:
-        if row[key] <= threshold:
-            return row["epoch"]
-    return None
+        ax_val.plot(epochs, val_nonlin, marker=marker, markersize=4, linewidth=2, color=color, label=f"{label} (Nonlinear)", clip_on=True)
+        ax_val.plot(epochs, val_lin, marker=marker, markersize=3.5, linewidth=1.6, linestyle="--", color=color, alpha=0.8, label=f"{label} (Linear)", clip_on=True)
 
-#plot the loss curves
-def plot_recovery_curves(history, target_metrics, out_path, mode):
-    epochs = [r["epoch"] for r in history]
-    ood = history[0]
+        ax_test.plot(epochs, test_nonlin, marker=marker, markersize=4, linewidth=2, color=color, label=f"{label} (Nonlinear)", clip_on=True)
+        ax_test.plot(epochs, test_lin, marker=marker, markersize=3.5, linewidth=1.6, linestyle="--", color=color, alpha=0.8, label=f"{label} (Linear)", clip_on=True)
 
-    fig, axes = plt.subplots(2, 2, figsize=(11.0, 8.2), dpi=200, sharex=True)
+        neg_vals.extend([v for v in val_nonlin + val_lin + test_nonlin + test_lin if v < 0])
 
-    panels = [
-        (0, 0, "mse_om", r"$\Omega_m$ Test MSE", "#e07a4f"),
-        (0, 1, "mse_s8", r"$\sigma_8$ Test MSE", "#2a7b88"),
-        (1, 0, "rel_om", r"$\Omega_m$ Mean Relative Error (%)", "#e07a4f"),
-        (1, 1, "rel_s8", r"$\sigma_8$ Mean Relative Error (%)", "#2a7b88"),
-    ]
+    min_neg = min(neg_vals) if neg_vals else -6.5
+    y_bottom = min_neg - 0.08 * abs(min_neg)
 
-    for r_idx, c_idx, key, ylabel, color in panels:
-        ax = axes[r_idx, c_idx]
-        vals = [r[key] for r in history]
-
-        ax.plot(epochs, vals, marker="o", markersize=3.5, linewidth=1.8, color=color, label=f"Fine-tuned ({mode})")
+    for ax, title in [(ax_val, "Validation Downstream Loss"), (ax_test, "Test Downstream Loss")]:
         ax.axhline(
-            target_metrics[key],
+            target_metrics["nll"],
             color="black",
-            linestyle="--",
-            linewidth=1.3,
-            label=f"Linear Target ({target_metrics[key]:.4g})",
-        )
-        ax.axhline(
-            ood[key],
-            color="gray",
             linestyle=":",
-            linewidth=1.3,
-            label=f"Epoch 0 Nonlinear ({ood[key]:.4g})",
+            linewidth=1.8,
+            label=f"Initial Linear ({target_metrics['nll']:.2f})",
         )
-
-        if "mse" in key:
-            ax.set_yscale("log")
-        ax.set_ylabel(ylabel, fontsize=11.5)
+        ax.set_ylim(y_bottom, 20.0)
+        ax.set_title(title, fontsize=12)
+        ax.set_xlabel("Downstream Fine-Tuning Epochs", fontsize=12)
         ax.grid(True, alpha=0.25)
-        ax.legend(loc="best", frameon=True, fontsize=9.5)
+        ax.legend(loc="lower right", frameon=True, fontsize=8.5)
 
-    axes[1, 0].set_xlabel("Fine-Tuning Epochs on Nonlinear Data", fontsize=12)
-    axes[1, 1].set_xlabel("Fine-Tuning Epochs on Nonlinear Data", fontsize=12)
-
+    ax_val.set_ylabel("Gaussian NLL Loss", fontsize=12)
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight")
-    print(f"Saved recovery curve plot to {out_path}")
+    plt.close(fig)
+    print(f"Saved downstream loss recovery curve plot to {out_path}")
 
 
 args = parse_args()
 seed_everything(args.seed)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-run_dir = args.out_dir + "_" + str(args.mode)
+run_dir = f"{args.out_dir}_{args.mode}"
 os.makedirs(run_dir, exist_ok=True)
+with open(os.path.join(run_dir, "config.json"), "w") as f:
+    json.dump(vars(args), f, indent=2)
 
-# Load configs, pretrained encoder, downstream head, split indices, and normalization
 pre_cfg = json.load(open(os.path.join(PRETRAIN_DIR, "config.json")))
 down_cfg = json.load(open(os.path.join(DOWNSTREAM_DIR, "config.json")))
+pre_tc = pre_cfg["train"]
+down_tc = down_cfg["train"]
 
-pre_ckpt = torch.load(os.path.join(PRETRAIN_DIR, "best.pt"), map_location="cpu")
-down_ckpt = torch.load(os.path.join(DOWNSTREAM_DIR, "best.pt"), map_location=device)
+pre_ckpt = torch.load(os.path.join(PRETRAIN_DIR, "best.pt"), map_location="cpu", weights_only=False)
+down_ckpt = torch.load(os.path.join(DOWNSTREAM_DIR, "best.pt"), map_location=device, weights_only=False)
 
 with np.load(os.path.join(PRETRAIN_DIR, "split.npz")) as s:
     idx = {k: s[k] for k in ("train", "valid", "test")}
-
 mean_norm, std_norm = pre_ckpt["norm"]
 
-pre_model = build_pretrain_model(pre_cfg)
+pre_model = build_model(pre_cfg).to(device)
 pre_model.load_state_dict(pre_ckpt["model"])
-encoder = pre_model.backbone.to(device)
+encoder = pre_model.backbone
 
 net = GaussianPosteriorNet(
     in_dim=pre_cfg["model"]["out_dim"],
@@ -288,93 +297,231 @@ net = GaussianPosteriorNet(
 ).to(device)
 net.load_state_dict(down_ckpt["model"])
 
-# Load Linear test set (for target benchmark) and Nonlinear train/valid/test sets
-print("Loading datasets...", flush=True)
-lin_maps, lin_theta = load_dataset_splits(LINEAR_DATA, idx, mean_norm, std_norm, device)
-target_metrics = evaluate_split(encoder, net, lin_maps["test"], lin_theta["test"], device, seed=args.seed)
-del lin_maps, lin_theta
-
-nonlin_maps, nonlin_theta = load_dataset_splits(NONLINEAR_DATA, idx, mean_norm, std_norm, device)
-
-# Epoch 0 evaluation (before any nonlinear fine-tuning)
-ep0_valid = evaluate_split(encoder, net, nonlin_maps["valid"], nonlin_theta["valid"], device, seed=args.seed + 1)
-ep0_test = evaluate_split(encoder, net, nonlin_maps["test"], nonlin_theta["test"], device, seed=args.seed)
-
-print("\n=== Baseline Reference Metrics (Full 10,000-Map Test Set) ===")
-print(
-    f"Target (Linear model on Linear test):    "
-    f"NLL {target_metrics['nll']:.4f} | "d
-    f"Omega_m MSE {target_metrics['mse_om']:.2e} ({target_metrics['rel_om']:.2f}%) | "
-    f"sigma_8 MSE {target_metrics['mse_s8']:.2e} ({target_metrics['rel_s8']:.2f}%)"
+# Load few-shot Nonlinear and full Linear (valid/test for evaluation, exact matched train subset for replay)
+print("Loading few-shot nonlinear and matched linear datasets...", flush=True)
+nonlin_maps, nonlin_theta, nonlin_split_idx = load_dataset_splits(
+    NONLINEAR_DATA, idx, mean_norm, std_norm, device, splits=("train", "valid", "test"), fewshot=True
 )
+np.savez(os.path.join(run_dir, "fewshot_train_indices.npz"), train=nonlin_split_idx["train"])
 print(
-    f"Epoch 0 (Linear model on Nonlinear test): "
-    f"NLL {ep0_test['nll']:.4f} | "
-    f"Omega_m MSE {ep0_test['mse_om']:.2e} ({ep0_test['rel_om']:.2f}%) | "
-    f"sigma_8 MSE {ep0_test['mse_s8']:.2e} ({ep0_test['rel_s8']:.2f}%)\n"
+    f"Few-shot nonlinear train maps: {tuple(nonlin_maps['train'].shape)} "
+    f"({len(nonlin_split_idx['train'])} cosmologies x {nonlin_maps['train'].shape[1]} realizations, batch_size={args.batch_size})",
+    flush=True,
 )
 
-history = [{"epoch": 0, "train_nll": float("nan"), "valid_nll": ep0_valid["nll"], **ep0_test}]
+lin_maps, lin_theta, _ = load_dataset_splits(
+    LINEAR_DATA, idx, mean_norm, std_norm, device, splits=("train", "valid", "test"), fewshot=False
+)
 
-# Configure optimizer for fine-tuning
-end_to_end = args.mode == "end_to_end"
-if end_to_end:
-    for p in encoder.parameters():
-        p.requires_grad_(True)
-    param_groups = [
-        {"params": encoder.parameters(), "lr": args.encoder_lr},
-        {"params": net.parameters(), "lr": args.head_lr},
-    ]
-else:
-    for p in encoder.parameters():
-        p.requires_grad_(False)
-    param_groups = [{"params": net.parameters(), "lr": args.head_lr}]
+# Extract the exact matching cosmologies from lin_maps["train"] in identical order
+train_pos_by_global_idx = {int(g_idx): pos for pos, g_idx in enumerate(idx["train"])}
+matched_train_pos = torch.tensor(
+    [train_pos_by_global_idx[int(g_idx)] for g_idx in nonlin_split_idx["train"]],
+    device=device,
+    dtype=torch.long,
+)
+lin_fewshot_train = lin_maps["train"][matched_train_pos]
+assert torch.equal(
+    lin_theta["train"].view(len(idx["train"]), -1, 2)[matched_train_pos].reshape(-1, 2),
+    nonlin_theta["train"],
+), "Linear and nonlinear few-shot cosmology parameters do not match!"
 
-optimizer = torch.optim.AdamW(param_groups, weight_decay=args.weight_decay)
-scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
+target_metrics = evaluate_full_split(encoder, net, lin_maps["test"], lin_theta["test"], device, seed=args.seed)
 
 gen = torch.Generator(device=device)
 gen.manual_seed(args.seed)
+valid_gen = torch.Generator(device=device)
 
-best_valid = ep0_valid["nll"]
+# Stage 1 (end_to_end only): Fine-tune VICReg on the exact 100 few-shot nonlinear + 100 matched linear cosmologies
+if args.mode == "end_to_end":
+    print(
+        f"=== Stage 1: Few-shot VICReg fine-tuning with Matched Linear/Nonlinear pairs "
+        f"({args.max_epochs} epochs, bs={args.batch_size}x2, lr={args.encoder_lr:.1e}) ===",
+        flush=True,
+    )
+    for p in pre_model.parameters():
+        p.requires_grad_(True)
+
+    n_fewshot_cosmo = len(nonlin_maps["train"])
+    vic_train_bs = min(args.batch_size, n_fewshot_cosmo) * 2
+    vic_valid_bs = min(pre_tc["batch_size"], len(nonlin_maps["valid"]))
+    vic_train_mix = torch.cat([nonlin_maps["train"], lin_fewshot_train], dim=0)
+
+    vic_opt = torch.optim.AdamW(pre_model.parameters(), lr=args.encoder_lr, weight_decay=pre_tc["weight_decay"])
+    if pre_tc["scheduler"] == "cosine":
+        vic_sched = torch.optim.lr_scheduler.CosineAnnealingLR(vic_opt, T_max=args.max_epochs)
+    elif pre_tc["scheduler"] == "plateau":
+        vic_sched = torch.optim.lr_scheduler.ReduceLROnPlateau(
+            vic_opt, factor=pre_tc["plateau_factor"], patience=pre_tc["plateau_patience"]
+        )
+    else:
+        raise ValueError(f"unknown scheduler {pre_tc['scheduler']!r}")
+
+    valid_gen.manual_seed(args.seed + 1)
+    va_nonlin = run_vicreg_epoch(pre_model, nonlin_maps["valid"], vic_valid_bs, valid_gen)[0]
+    valid_gen.manual_seed(args.seed + 1)
+    va_lin = run_vicreg_epoch(pre_model, lin_maps["valid"], vic_valid_bs, valid_gen)[0]
+
+    best_vic_score = 0.5 * (va_nonlin + va_lin)
+    best_vic_state = {k: v.detach().cpu().clone() for k, v in pre_model.state_dict().items()}
+    print(
+        f"[VICReg] epoch 00 | valid nonlin {va_nonlin:.4f} | valid lin {va_lin:.4f} | "
+        f"mean {best_vic_score:.4f} | gap {abs(va_lin - va_nonlin):.4f}",
+        flush=True,
+    )
+
+    for ep in range(args.max_epochs):
+        t0 = time.perf_counter()
+        tr_stats = run_vicreg_epoch(pre_model, vic_train_mix, vic_train_bs, gen, vic_opt)
+        valid_gen.manual_seed(args.seed + 1)
+        va_nonlin = run_vicreg_epoch(pre_model, nonlin_maps["valid"], vic_valid_bs, valid_gen)[0]
+        valid_gen.manual_seed(args.seed + 1)
+        va_lin = run_vicreg_epoch(pre_model, lin_maps["valid"], vic_valid_bs, valid_gen)[0]
+
+        if pre_tc["scheduler"] == "plateau":
+            vic_sched.step(0.5 * (va_nonlin + va_lin))
+        else:
+            vic_sched.step()
+
+        score = 0.5 * (va_nonlin + va_lin)
+        improved = score < best_vic_score
+        if improved:
+            best_vic_score = score
+            best_vic_state = {k: v.detach().cpu().clone() for k, v in pre_model.state_dict().items()}
+
+        print(
+            f"[VICReg] epoch {ep + 1:02d}/{args.max_epochs} [{format_elapsed(time.perf_counter() - t0)}] | "
+            f"train {tr_stats[0]:.4f} | valid nonlin {va_nonlin:.4f} | valid lin {va_lin:.4f} | "
+            f"mean {score:.4f} | gap {abs(va_lin - va_nonlin):.4f}"
+            + (" *" if improved else ""),
+            flush=True,
+        )
+
+    pre_model.load_state_dict({k: v.to(device) for k, v in best_vic_state.items()})
+    encoder = pre_model.backbone
+
+# Stage 2: Summarize few-shot nonlinear + exact matched linear train maps and fine-tune downstream head
+print(f"\n=== Stage 2: Few-shot Downstream fine-tuning with Exact Linear Replay ({args.max_epochs} epochs, bs={args.batch_size}, lr={args.head_lr:.1e}) ===", flush=True)
+encoder.eval()
+for p in encoder.parameters():
+    p.requires_grad_(False)
+for p in net.parameters():
+    p.requires_grad_(True)
+
+sum_gen = torch.Generator(device=device)
+sum_gen.manual_seed(args.seed)
+s_nonlin = {k: summarize(encoder, nonlin_maps[k], sum_gen) for k in ("train", "valid", "test")}
+
+sum_gen.manual_seed(args.seed)
+s_lin_train = summarize(encoder, lin_fewshot_train, sum_gen)
+sum_gen.manual_seed(args.seed + 2)
+s_lin_valid = summarize(encoder, lin_maps["valid"], sum_gen)
+
+down_train_bs = min(args.batch_size, len(s_nonlin["train"]))
+
+# Epoch 0 baseline
+valid_gen.manual_seed(args.seed + 1)
+ep0_valid_nonlin = run_downstream_epoch(net, s_nonlin["valid"], nonlin_theta["valid"], down_tc["batch_size"], valid_gen)
+valid_gen.manual_seed(args.seed + 1)
+ep0_valid_lin = run_downstream_epoch(net, s_lin_valid, lin_theta["valid"], down_tc["batch_size"], valid_gen)
+
+ep0_test_nonlin = evaluate_full_split(encoder, net, nonlin_maps["test"], nonlin_theta["test"], device, seed=args.seed)
+ep0_test_lin = evaluate_full_split(encoder, net, lin_maps["test"], lin_theta["test"], device, seed=args.seed)
+
+ep0_score = 0.5 * (ep0_valid_nonlin + ep0_valid_lin)
+history = [{
+    "epoch": 0,
+    "train_nll": float("nan"),
+    "valid_nll": ep0_valid_nonlin,
+    "valid_lin_nll": ep0_valid_lin,
+    "lin_nll": ep0_test_lin["nll"],
+    "lin_rel_om": ep0_test_lin["rel_om"],
+    "lin_rel_s8": ep0_test_lin["rel_s8"],
+    **ep0_test_nonlin,
+}]
+print(
+    f"[Downstream] epoch 00 | valid nonlin {ep0_valid_nonlin:.4f} | valid lin {ep0_valid_lin:.4f} | "
+    f"test nonlin {ep0_test_nonlin['nll']:.4f} | test lin {ep0_test_lin['nll']:.4f} | "
+    f"mean {ep0_score:.4f} | gap {abs(ep0_valid_lin - ep0_valid_nonlin):.4f}",
+    flush=True,
+)
+
+best_score = ep0_score
 best_path = os.path.join(run_dir, "best.pt")
 csv_path = os.path.join(run_dir, "recovery_history.csv")
 
-for epoch in range(1, args.epochs + 1):
+save_atomic(
+    {
+        "encoder": encoder.state_dict(),
+        "net": net.state_dict(),
+        "epoch": 0,
+        "norm": (mean_norm, std_norm),
+        "mode": args.mode,
+        "fewshot_train_idx": nonlin_split_idx["train"],
+        "test_metrics": ep0_test_nonlin,
+        "lin_test_metrics": ep0_test_lin,
+    },
+    best_path,
+)
+with open(csv_path, "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=list(history[0].keys()))
+    writer.writeheader()
+    writer.writerows(history)
+
+head_opt = torch.optim.AdamW(net.parameters(), lr=args.head_lr, weight_decay=down_tc["weight_decay"])
+head_sched = torch.optim.lr_scheduler.ReduceLROnPlateau(
+    head_opt, factor=down_tc["plateau_factor"], patience=down_tc["plateau_patience"]
+)
+
+for epoch in range(args.max_epochs):
     t0 = time.perf_counter()
-    train_nll = train_one_epoch(
-        encoder,
+    train_loss = run_downstream_epoch_replay(
         net,
-        nonlin_maps["train"],
+        s_nonlin["train"],
+        s_lin_train,
         nonlin_theta["train"],
-        args.batch_size,
-        optimizer,
+        down_train_bs,
         gen,
-        end_to_end=end_to_end,
-    )
-    scheduler.step()
-
-    valid_metrics = evaluate_split(
-        encoder, net, nonlin_maps["valid"], nonlin_theta["valid"], device, seed=args.seed + 1
-    )
-    test_metrics = evaluate_split(
-        encoder, net, nonlin_maps["test"], nonlin_theta["test"], device, seed=args.seed
+        head_opt,
+        max_grad_norm=1.0,
     )
 
-    row = {"epoch": epoch, "train_nll": train_nll, "valid_nll": valid_metrics["nll"], **test_metrics}
+    valid_gen.manual_seed(args.seed + 1)
+    valid_nonlin = run_downstream_epoch(net, s_nonlin["valid"], nonlin_theta["valid"], down_tc["batch_size"], valid_gen)
+    valid_gen.manual_seed(args.seed + 1)
+    valid_lin = run_downstream_epoch(net, s_lin_valid, lin_theta["valid"], down_tc["batch_size"], valid_gen)
+    head_sched.step(0.5 * (valid_nonlin + valid_lin))
+
+    test_nonlin = evaluate_full_split(encoder, net, nonlin_maps["test"], nonlin_theta["test"], device, seed=args.seed)
+    test_lin = evaluate_full_split(encoder, net, lin_maps["test"], lin_theta["test"], device, seed=args.seed)
+
+    row = {
+        "epoch": epoch + 1,
+        "train_nll": train_loss,
+        "valid_nll": valid_nonlin,
+        "valid_lin_nll": valid_lin,
+        "lin_nll": test_lin["nll"],
+        "lin_rel_om": test_lin["rel_om"],
+        "lin_rel_s8": test_lin["rel_s8"],
+        **test_nonlin,
+    }
     history.append(row)
 
-    improved = valid_metrics["nll"] < best_valid
+    gap = abs(valid_lin - valid_nonlin)
+    score = 0.5 * (valid_nonlin + valid_lin)
+    improved = score < best_score
     if improved:
-        best_valid = valid_metrics["nll"]
+        best_score = score
         save_atomic(
             {
                 "encoder": encoder.state_dict(),
                 "net": net.state_dict(),
-                "epoch": epoch,
+                "epoch": epoch + 1,
                 "norm": (mean_norm, std_norm),
                 "mode": args.mode,
-                "test_metrics": test_metrics,
+                "fewshot_train_idx": nonlin_split_idx["train"],
+                "test_metrics": test_nonlin,
+                "lin_test_metrics": test_lin,
             },
             best_path,
         )
@@ -385,25 +532,12 @@ for epoch in range(1, args.epochs + 1):
         writer.writerows(history)
 
     print(
-        f"epoch {epoch:02d}/{args.epochs} [{format_elapsed(time.perf_counter() - t0)}] | "
-        f"train NLL {train_nll:.4f} | valid NLL {valid_metrics['nll']:.4f} | "
-        f"test Omega_m {test_metrics['rel_om']:.2f}% (MSE {test_metrics['mse_om']:.2e}) | "
-        f"test sigma_8 {test_metrics['rel_s8']:.2f}% (MSE {test_metrics['mse_s8']:.2e})"
+        f"[Downstream] epoch {epoch + 1:02d}/{args.max_epochs} [{format_elapsed(time.perf_counter() - t0)}] | "
+        f"train {train_loss:.4f} | valid nonlin {valid_nonlin:.4f} | valid lin {valid_lin:.4f} | "
+        f"test nonlin {test_nonlin['nll']:.4f} | test lin {test_lin['nll']:.4f} | "
+        f"mean {score:.4f} | gap {gap:.4f}"
         + (" *" if improved else ""),
         flush=True,
     )
 
-# Summarize epochs required to recover 50%, 80%, 90%, and 100% of the linear accuracy
-print("\n=== Accuracy Recovery Summary (Epochs to Close Linear -> Nonlinear Gap) ===")
-for param_label, key in [("Omega_m (Rel. Err)", "rel_om"), ("sigma_8 (Rel. Err)", "rel_s8")]:
-    milestones = {
-        int(frac * 100): find_recovery_epoch(history, key, target_metrics[key], ep0_test[key], frac)
-        for frac in (0.50, 0.80, 0.90, 1.00)
-    }
-    milestone_str = ", ".join(
-        f"{pct}% -> {ep if ep is not None else 'Not reached'}" for pct, ep in milestones.items()
-    )
-    print(f"{param_label}: {milestone_str}")
-
-plot_path = f"figures/nonlinear_recovery_curve_{args.mode}.png"
-plot_recovery_curves(history, target_metrics, plot_path, args.mode)
+plot_recovery_curves(args.out_dir, target_metrics, f"figures/nonlinear_fewshot_recovery_curve_{args.mode}.png")

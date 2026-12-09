@@ -1,0 +1,9 @@
+{
+  "mode": "end_to_end",
+  "max_epochs": 50,
+  "batch_size": 40,
+  "encoder_lr": 0.001,
+  "head_lr": 0.0001,
+  "seed": 2,
+  "out_dir": "./models/finetune_nonlinear_fewshot"
+}

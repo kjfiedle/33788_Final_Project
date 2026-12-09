@@ -1,0 +1,8 @@
+{
+  "mode": "end_to_end",
+  "max_epochs": 50,
+  "encoder_lr": 0.0001,
+  "head_lr": 0.0005,
+  "seed": 2,
+  "out_dir": "./models/finetune_nonlinear"
+}
