@@ -13,17 +13,21 @@ import numpy as np
 REPO = os.path.dirname(os.path.abspath(__file__))
 PRED = '/pscratch/sd/w/wxs0703/phy33788/runs/downstream_relu/test_predictions.npz'
 LABELS = [r'$\Omega_m$', r'$\sigma_8$']
+# font sizes for a figure shrunk to one column of a two-column paper (~3.4 in wide)
+STYLE = {'font.size': 16, 'axes.labelsize': 18, 'axes.titlesize': 18, 'xtick.labelsize': 14, 'ytick.labelsize': 14}
 
 
 def plot_scatter(true, mean, sigma, n_maps, path, seed=0):
     idx = np.random.default_rng(seed).choice(len(true), n_maps, replace=False)
-    fig, axes = plt.subplots(1, 2, figsize=(9, 4.2))
+    fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.8))
     for i, ax in enumerate(axes):
         lo, hi = true[:, i].min(), true[:, i].max()
-        ax.plot([lo, hi], [lo, hi], color='gray', lw=1, zorder=0)
-        ax.errorbar(true[idx, i], mean[idx, i], yerr=sigma[idx, i], fmt='o', ms=3, lw=1, color='tab:blue')
+        ax.plot([lo, hi], [lo, hi], color='gray', lw=1.2, zorder=0)
+        ax.errorbar(true[idx, i], mean[idx, i], yerr=sigma[idx, i], fmt='o', ms=4, lw=1.2, color='tab:blue')
         ax.set_xlabel(f'true {LABELS[i]}')
         ax.set_ylabel(f'predicted {LABELS[i]}')
+        ax.xaxis.set_major_locator(plt.MaxNLocator(4))
+        ax.yaxis.set_major_locator(plt.MaxNLocator(4))
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     print(f"Saved {path}")
@@ -39,14 +43,14 @@ def plot_pull_map(true, mean, sigma, cosmo_idx, path):
           f"per-cosmology pull noise if unbiased ~ {1 / np.sqrt(counts.mean()):.2f}")
 
     lim = np.abs(pull_c).max()
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.8), sharey=True, layout='constrained')
     for i, ax in enumerate(axes):
-        sc = ax.scatter(true_c[:, 0], true_c[:, 1], c=pull_c[:, i], cmap='coolwarm', vmin=-lim, vmax=lim, s=12)
-        fig.colorbar(sc, ax=ax, label=f'mean pull of {LABELS[i]}  (pred - true)/$\\sigma$')
+        sc = ax.scatter(true_c[:, 0], true_c[:, 1], c=pull_c[:, i], cmap='coolwarm', vmin=-lim, vmax=lim, s=10)
         ax.set_xlabel(LABELS[0])
         ax.set_title(f'{LABELS[i]} bias')
+        ax.xaxis.set_major_locator(plt.MaxNLocator(4))
     axes[0].set_ylabel(LABELS[1])
-    fig.tight_layout()
+    fig.colorbar(sc, ax=axes, label=r'mean pull $(\hat\theta - \theta)/\hat\sigma$')
     fig.savefig(path, dpi=200)
     print(f"Saved {path}")
 
@@ -66,8 +70,9 @@ def main():
         pull = (mean[:, i] - true[:, i]) / sigma[:, i]
         print(f"{name}: mean pull {pull.mean():+.3f}, pull std {pull.std():.3f}")
 
-    plot_scatter(true, mean, sigma, args.n_maps, os.path.join(args.out_dir, 'pred_vs_true.png'))
-    plot_pull_map(true, mean, sigma, d['cosmology_index'], os.path.join(args.out_dir, 'bias_map.png'))
+    with plt.rc_context(STYLE):
+        plot_scatter(true, mean, sigma, args.n_maps, os.path.join(args.out_dir, 'pred_vs_true.png'))
+        plot_pull_map(true, mean, sigma, d['cosmology_index'], os.path.join(args.out_dir, 'bias_map.png'))
 
 
 if __name__ == "__main__":

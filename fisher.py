@@ -148,6 +148,9 @@ def plot_corner(contours, labels, truth, path):
     """Corner plot of 2D Gaussians: contours = list of (mean, cov, label, style), 68% and 95% regions."""
     import matplotlib.pyplot as plt
 
+    # font sizes for a figure shrunk to one column of a two-column paper (~3.4 in wide)
+    plt.rcParams.update({'font.size': 15, 'axes.labelsize': 18, 'xtick.labelsize': 13, 'ytick.labelsize': 13,
+                         'legend.fontsize': 13})
     fig, axes = plt.subplots(2, 2, figsize=(6, 6))
     t = np.linspace(0, 2*np.pi, 300)
     for mean, cov, label, style in contours:
@@ -171,11 +174,14 @@ def plot_corner(contours, labels, truth, path):
     axes[1, 0].set_xlabel(labels[0])
     axes[1, 0].set_ylabel(labels[1])
     axes[1, 1].set_xlabel(labels[1])
+    for ax in (axes[1, 0], axes[1, 1]):
+        ax.xaxis.set_major_locator(plt.MaxNLocator(3))
+    axes[1, 0].yaxis.set_major_locator(plt.MaxNLocator(4))
     handles, names = axes[1, 0].get_legend_handles_labels()
-    axes[0, 1].legend(handles, names, loc='center', frameon=False)
+    axes[0, 1].legend(handles, names, loc='center', frameon=False, handlelength=1.5, borderaxespad=0)
     fig.tight_layout()
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=200, bbox_inches='tight')
     print(f"Saved {path}")
 
 def main():
