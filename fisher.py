@@ -144,13 +144,17 @@ def summary_fisher_and_network():
         post_cov = L_chol @ L_chol.transpose(-1, -2)
     return F, post_mean.mean(0).cpu().numpy(), post_cov.mean(0).cpu().numpy()
 
-def plot_corner(contours, labels, truth, path):
+# font sizes for a figure shrunk to one column of a two-column paper (~3.4 in wide)
+PAPER_STYLE = {'font.size': 15, 'axes.labelsize': 18, 'xtick.labelsize': 13, 'ytick.labelsize': 13, 'legend.fontsize': 13}
+
+def plot_corner(contours, labels, truth, path, style=PAPER_STYLE):
     """Corner plot of 2D Gaussians: contours = list of (mean, cov, label, style), 68% and 95% regions."""
     import matplotlib.pyplot as plt
 
-    # font sizes for a figure shrunk to one column of a two-column paper (~3.4 in wide)
-    plt.rcParams.update({'font.size': 15, 'axes.labelsize': 18, 'xtick.labelsize': 13, 'ytick.labelsize': 13,
-                         'legend.fontsize': 13})
+    with plt.rc_context(style):
+        _plot_corner(plt, contours, labels, truth, path)
+
+def _plot_corner(plt, contours, labels, truth, path):
     fig, axes = plt.subplots(2, 2, figsize=(6, 6))
     t = np.linspace(0, 2*np.pi, 300)
     for mean, cov, label, style in contours:
@@ -185,6 +189,11 @@ def plot_corner(contours, labels, truth, path):
     print(f"Saved {path}")
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--slides', action='store_true', help='default fonts; saves fisher_contours_slides.png')
+    args = parser.parse_args()
+
     theta = np.array(list(FIDUCIAL_COSMO.values()))
     F_pk = pk_fisher()
     F_s, net_mean, net_cov = summary_fisher_and_network()
@@ -199,7 +208,8 @@ def main():
 
     styles = [dict(color='k', ls='--'), dict(color='coral'), dict(color='tab:blue')]
     plot_corner([(m, cov, label, st) for (label, m, cov), st in zip(rows, styles)],
-                [r'$\Omega_m$', r'$\sigma_8$'], theta, FIGURE)
+                [r'$\Omega_m$', r'$\sigma_8$'], theta,
+                FIGURE.replace('.png', '_slides.png') if args.slides else FIGURE, style={} if args.slides else PAPER_STYLE)
 
 
 if __name__ == "__main__":
